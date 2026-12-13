@@ -3,7 +3,7 @@ import Link from 'next/link';
 const TABS = [
   { href: '/2027', label: 'Home' },
   { href: '/2027/leaderboard', label: 'Leaderboard' },
-  { href: '/enter', label: 'My entry' },
+  { href: '/2027/enter', label: 'My entry' },
 ];
 
 /** Floating frosted tab bar, phones only (the masthead carries the links on wider screens). */

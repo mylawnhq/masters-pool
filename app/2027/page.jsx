@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Masthead from '@/components/pg/Masthead';
 import TabBar from '@/components/pg/TabBar';
+import WelcomeForm from '@/components/pg/WelcomeForm';
 import { POOL } from '@/data/pool2027';
 import { getPool2027 } from '@/lib/pool2027';
 
@@ -23,9 +24,9 @@ export default async function Welcome2027() {
           <p className="pg-serif pg-muted" style={{ margin: 0, fontStyle: 'italic', fontSize: 'clamp(22px, 5.5vw, 30px)', lineHeight: 1.15 }}>
             Six golfers. Four groups. Most earnings wins.
           </p>
-          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 12, marginTop: 24 }}>
-            <Link href="/enter" className="pg-btn">Make my picks</Link>
-            <Link href="/2027/leaderboard" className="pg-btn ghost">View the leaderboard</Link>
+          <WelcomeForm />
+          <div style={{ marginTop: 14 }}>
+            <Link href="/2027/leaderboard" className="pg-k pg-green" style={{ display: 'inline-block', padding: '14px 8px' }}>View the leaderboard</Link>
           </div>
         </section>
 

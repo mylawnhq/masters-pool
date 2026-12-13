@@ -19,8 +19,31 @@ export const POOL = {
   entryFee: 30,
   venmoHandle: 'Alex-Mendoza-7',
 
+  // Shared access code from the invitation. Anyone with it can view the pool pages.
+  accessCode: 'augusta2027',
+
+  // false = preview mode: the entry form works end to end but saves nothing.
+  // Set true only after running scripts/migrations/2026-12-13-entries-2027.sql.
+  entriesOpen: false,
+
   // Optional full-bleed photo behind the masthead, e.g. '/2027/hero.jpg'.
   // Leave null for the plain paper masthead.
   heroImage: null,
   heroAlt: '',
+
+  // Golfer groups. `columns` are the entries-table columns each pick is saved to.
+  // PLACEHOLDER FIELD: replace golfers and amateurs when the Chairman sets the 2027 groups.
+  fieldIsSample: true,
+  groups: [
+    { key: 'g1', name: 'Group One', pick: 1, columns: ['group1'],
+      golfers: ['Scottie Scheffler', 'Rory McIlroy', 'Bryson DeChambeau', 'Jon Rahm', 'Xander Schauffele', 'Ludvig \u00c5berg'] },
+    { key: 'g2', name: 'Group Two', pick: 2, columns: ['group2a', 'group2b'],
+      golfers: ['Collin Morikawa', 'Tommy Fleetwood', 'Hideki Matsuyama', 'Jordan Spieth', 'Justin Thomas', 'Viktor Hovland', 'Cameron Young', 'Matt Fitzpatrick'] },
+    { key: 'g3', name: 'Group Three', pick: 2, columns: ['group3a', 'group3b'],
+      golfers: ['Shane Lowry', 'Corey Conners', 'Sungjae Im', 'Sam Burns', 'Max Homa', 'Cameron Smith', 'Akshay Bhatia', 'Robert MacIntyre'] },
+    { key: 'g4', name: 'Group Four', pick: 1, columns: ['group4'],
+      golfers: ['Zach Johnson', 'Danny Willett', 'Fred Couples', 'Vijay Singh', 'Mike Weir', 'Jos\u00e9 Mar\u00eda Olaz\u00e1bal'] },
+  ],
+  amateurs: ['Amateur A', 'Amateur B', 'Amateur C', 'Amateur D'],
+  winningScore: { min: -30, max: 10, start: -12 },
 };

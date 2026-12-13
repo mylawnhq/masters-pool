@@ -1,5 +1,6 @@
 import './pg.css';
 import { POOL } from '@/data/pool2027';
+import Gate from '@/components/pg/Gate';
 
 export const metadata = {
   title: `${POOL.host} ${POOL.poolName} — ${POOL.year}`,
@@ -7,5 +8,5 @@ export const metadata = {
 };
 
 export default function Layout2027({ children }) {
-  return <div className="pg">{children}</div>;
+  return <div className="pg"><Gate>{children}</Gate></div>;
 }

@@ -4,7 +4,7 @@ import { POOL } from '@/data/pool2027';
 const LINKS = [
   { href: '/2027', label: 'Home' },
   { href: '/2027/leaderboard', label: 'Leaderboard' },
-  { href: '/enter', label: 'My entry' },
+  { href: '/2027/enter', label: 'My entry' },
 ];
 
 /** Newspaper masthead. `current` is the active href; `left`/`right` fill the dateline. */

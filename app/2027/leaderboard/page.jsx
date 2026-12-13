@@ -1,7 +1,6 @@
 import Masthead from '@/components/pg/Masthead';
 import TabBar from '@/components/pg/TabBar';
 import LeaderboardPG from '@/components/pg/LeaderboardPG';
-import PasswordGate from '@/components/PasswordGate';
 import { POOL } from '@/data/pool2027';
 import { getPool2027 } from '@/lib/pool2027';
 
@@ -17,7 +16,8 @@ const MODE_LINE = {
 export default async function Leaderboard2027() {
   const pool = await getPool2027();
   const live = pool.source === 'live';
-  const page = (
+  // The access-code gate in the /2027 layout covers this page, so patrons' names stay behind it.
+  return (
     <>
       <div className="pg-wrap">
         <Masthead
@@ -30,6 +30,4 @@ export default async function Leaderboard2027() {
       <TabBar current="/2027/leaderboard" />
     </>
   );
-  // Real entries carry patrons' names, so they sit behind the same pool code as the main site.
-  return live ? <PasswordGate>{page}</PasswordGate> : page;
 }
