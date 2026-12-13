@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { POOL } from '@/data/pool2027';
 import { fmtPar } from '@/lib/pool2027-shared';
 import { EMAIL_KEY } from './WelcomeForm';
@@ -20,6 +20,27 @@ export default function EntryFlow() {
   const [code, setCode] = useState('');
   const [error, setError] = useState('');
   const [loaded, setLoaded] = useState(false);
+  const [back, setBack] = useState(null); // returning patron: { name, history }
+  const [paid, setPaid] = useState(false);
+  const lookedUp = useRef('');
+
+  // Returning patrons: greet them, pre-fill name and Venmo, and show this year's entry if they have one.
+  const lookup = async (address) => {
+    const email = String(address || '').trim().toLowerCase();
+    if (!/^\S+@\S+\.\S+$/.test(email) || lookedUp.current === email) return;
+    lookedUp.current = email;
+    try {
+      const res = await fetch('/api/2027/patron', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email }) });
+      const out = await res.json();
+      if (!out.known) { setBack(null); return; }
+      setBack({ name: out.name, history: out.history || [] });
+      setWho((w) => ({ ...w, name: w.name || out.name, venmo: w.venmo || out.venmo }));
+      if (out.entry) {
+        setPicks({ ...emptyPicks(), ...out.entry.picks }); setAmateur(out.entry.amateur || ''); if (Number.isInteger(out.entry.score)) setScore(out.entry.score);
+        setCode(out.entry.code || ''); setPaid(out.entry.status === 'paid'); setStatus('submitted'); setStep('entry');
+      }
+    } catch {}
+  };
 
   // Restore an unfinished (or submitted) entry on this device.
   useEffect(() => {
@@ -34,6 +55,7 @@ export default function EntryFlow() {
     } catch {}
     setLoaded(true);
   }, []);
+  useEffect(() => { if (loaded) lookup(who.email); }, [loaded]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!loaded) return;
     try { localStorage.setItem(DRAFT_KEY, JSON.stringify({ picks, amateur, score, who, code, status: status === 'submitted' ? 'submitted' : 'draft' })); } catch {}
@@ -96,6 +118,14 @@ export default function EntryFlow() {
 
   return (
     <form className="pg-enter" onSubmit={submit} noValidate>
+      {back && (
+        <p className="pg-back" style={{ gridColumn: '1 / -1', margin: 0 }}>
+          <b>Welcome back, {back.name.split(' ')[0]}.</b>
+          {back.history.length > 0
+            ? back.history.map((h) => `${h.year}: finished ${h.finish}${h.entries ? ` of ${h.entries}` : ''}`).join(' · ')
+            : 'Your name and Venmo username are filled in from last time.'}
+        </p>
+      )}
       <div className={'pg-step' + (step === 'picks' ? ' on' : '')}>
         <div className="pg-enter-head">
           <h2 className="pg-h2">Make your picks</h2>
@@ -157,7 +187,7 @@ export default function EntryFlow() {
         <div className="pg-six-card">
           <div className="pg-enter-head" style={{ marginBottom: 12 }}>
             <h2 className="pg-h2">Your six</h2>
-            <span className={'pg-pill' + (status === 'submitted' ? ' wait' : '')}>{status === 'submitted' ? 'Awaiting payment' : 'Not submitted'}</span>
+            <span className={'pg-pill' + (paid ? ' paid' : status === 'submitted' ? ' wait' : '')}>{paid ? 'Paid' : status === 'submitted' ? 'Awaiting payment' : 'Not submitted'}</span>
           </div>
           <div className="pg-rows">
             {team.map((p, i) => (
@@ -180,7 +210,7 @@ export default function EntryFlow() {
             <>
               <h3 className="pg-serif">Your picks aren't valid <em className="pg-red">until paid.</em></h3>
               {field('pg-name', 'Full name', 'name', { autoComplete: 'name' })}
-              {field('pg-mail', 'Email', 'email', { type: 'email', autoComplete: 'email' })}
+              {field('pg-mail', 'Email', 'email', { type: 'email', autoComplete: 'email', onBlur: (e) => lookup(e.target.value) })}
               {field('pg-venmo', 'Your Venmo username', 'venmo', { placeholder: '@your-venmo', autoCapitalize: 'none', spellCheck: false })}
               {field('pg-phone', 'Mobile number (optional)', 'phone', { type: 'tel', autoComplete: 'tel' })}
               <button type="submit" className="pg-btn" disabled={!!todo || status === 'saving'} style={{ width: '100%' }}>
@@ -189,6 +219,13 @@ export default function EntryFlow() {
               {todo && <p className="pg-muted" style={{ margin: 0, fontSize: 13 }}>{todo} to submit.</p>}
               {error && <p role="alert" className="pg-red" style={{ margin: 0, fontSize: 14 }}>{error}</p>}
               {!POOL.entriesOpen && <p className="pg-muted" style={{ margin: 0, fontSize: 12 }}>Preview mode: entries are not open, so nothing is saved.</p>}
+            </>
+          ) : paid ? (
+            <>
+              <div className="pg-k y">Paid and confirmed</div>
+              <h3 className="pg-serif">You're officially in.</h3>
+              <p className="pg-muted" style={{ margin: 0, fontSize: 13, lineHeight: 1.5 }}>Your payment was matched to this entry. Follow your six on the leaderboard once play begins.</p>
+              <a className="pg-btn" href="/2027/leaderboard" style={{ width: '100%', boxSizing: 'border-box' }}>View the leaderboard</a>
             </>
           ) : (
             <>
@@ -213,7 +250,7 @@ export default function EntryFlow() {
           </>
         ) : (
           <>
-            <span className="pg-serif" style={{ fontStyle: 'italic', fontSize: 20 }}>{status === 'submitted' ? 'Entry received' : 'Review and submit'}</span>
+            <span className="pg-serif" style={{ fontStyle: 'italic', fontSize: 20 }}>{paid ? 'Paid and confirmed' : status === 'submitted' ? 'Entry received' : 'Review and submit'}</span>
             {status !== 'submitted' && <button type="button" className="pg-btn ghost" style={{ minHeight: 46 }} onClick={() => { setStep('picks'); window.scrollTo({ top: 0 }); }}>Edit picks</button>}
           </>
         )}

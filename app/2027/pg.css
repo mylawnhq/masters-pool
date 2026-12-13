@@ -240,3 +240,9 @@
 .pg-table tbody th { font-weight: 600; }
 .pg-table tbody tr:nth-child(even) { background: rgba(122, 100, 48, .07); }
 .pg-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.pg-invite { display: grid; gap: 28px; margin-top: 10px; align-items: start; }
+@media (min-width: 980px) { .pg-invite { grid-template-columns: minmax(0, 1fr) 340px; } }
+.pg-bubble { margin: 0; padding: 14px 16px; border-radius: 20px 20px 20px 6px; background: #e6dec6; font-size: 15px; line-height: 1.45; overflow-wrap: anywhere; }
+.pg-back { margin: 18px 0 0; padding: 14px 16px; border-top: 2px solid var(--green); background: rgba(122, 100, 48, .07); font-size: 14px; line-height: 1.5; }
+.pg-back b { font-family: var(--serif); font-size: 22px; font-weight: 600; color: var(--green); display: block; }
