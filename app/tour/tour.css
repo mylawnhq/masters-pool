@@ -1,0 +1,58 @@
+/* Chairman's briefing: a walkthrough of the 2027 build. Uses the Patron's Guide tokens from pg.css. */
+.pt { max-width: 860px; margin: 0 auto; padding: 28px 20px 96px; }
+.pt-lede { margin: 30px auto 0; max-width: 620px; text-align: center; font-family: var(--serif); font-style: italic; font-size: clamp(22px, 5.4vw, 28px); line-height: 1.2; color: var(--muted); text-wrap: balance; }
+.pt-toc { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin: 26px 0 0; padding: 14px 0; border-top: 1px solid var(--green); border-bottom: 1px solid var(--rule); }
+.pt-toc a { padding: 8px 2px; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--green); }
+.pt-toc a:hover { box-shadow: 0 2px 0 var(--green); }
+.pt-sec { padding: 44px 0 0; scroll-margin-top: 12px; }
+.pt-sec + .pt-sec { margin-top: 44px; border-top: 1px solid var(--rule); }
+.pt-num { font-family: var(--serif); font-style: italic; font-size: 20px; color: var(--muted); }
+.pt-sec h2 { margin: 2px 0 0; font-family: var(--serif); font-weight: 600; font-size: clamp(32px, 8vw, 42px); line-height: 1.02; color: var(--green); text-wrap: balance; }
+.pt-sec p { margin: 14px 0 0; max-width: 640px; font-size: 16px; line-height: 1.55; }
+.pt-sec p b, .pt-list b { font-weight: 600; }
+.pt-list { margin: 16px 0 0; padding: 0; max-width: 640px; list-style: none; counter-reset: s; }
+.pt-list li { position: relative; padding: 11px 0 11px 34px; border-bottom: 1px solid var(--rule); font-size: 15px; line-height: 1.5; counter-increment: s; }
+.pt-list li:first-child { border-top: 1px solid var(--rule); }
+.pt-list li::before { content: counter(s); position: absolute; left: 4px; top: 9px; font-family: var(--serif); font-style: italic; font-size: 20px; color: var(--green); }
+.pt-list.plain li { padding-left: 0; }
+.pt-list.plain li::before { content: none; }
+.pt-try { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.pt-try .pg-btn { min-height: 46px; }
+/* Phone screenshots sit side by side and scroll sideways on a narrow screen. */
+.pt-phones { display: flex; gap: 18px; margin: 26px -20px 0; padding: 4px 20px 22px; overflow-x: auto; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+.pt-phones figure { flex: 0 0 auto; width: min(64vw, 250px); margin: 0; scroll-snap-align: center; }
+.pt-phones img { display: block; width: 100%; height: auto; border-radius: 22px; border: 1px solid #d3c9ab; box-shadow: 0 22px 30px -22px rgba(60, 48, 20, .55), 0 2px 6px rgba(60, 48, 20, .08); }
+.pt-phones figcaption, .pt-wide figcaption { margin-top: 10px; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); text-align: center; }
+.pt-wide { margin: 26px -20px 0; padding: 0 20px; }
+.pt-scroll { margin: 0 -20px; padding: 4px 20px 24px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.pt-scroll img { min-width: 640px; }
+.pt-wide figcaption { margin-top: -8px; }
+.pt-wide img { display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid #d3c9ab; box-shadow: 0 22px 30px -22px rgba(60, 48, 20, .55), 0 2px 6px rgba(60, 48, 20, .08); }
+.pt-invite { display: grid; gap: 22px; margin-top: 26px; align-items: start; }
+.pt-invite img { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; border: 1px solid #d3c9ab; border-radius: 6px; }
+.pt-bubble { max-width: 300px; margin: 0 auto; padding: 12px 15px; border-radius: 18px 18px 18px 5px; background: #e6dfca; font-size: 14px; line-height: 1.45; }
+.pt-card { max-width: 300px; margin: 8px auto 0; overflow: hidden; border-radius: 14px; border: 1px solid #d3c9ab; background: #ece5d1; }
+.pt-card img { border: 0; border-radius: 0; max-width: none; }
+.pt-card div { padding: 9px 12px 11px; font-size: 13px; line-height: 1.35; }
+.pt-card div span { display: block; font-size: 11px; color: var(--muted); }
+.pt-facts { display: grid; margin-top: 26px; padding: 14px 0; border-top: 1px solid var(--green); border-bottom: 1px solid var(--rule); text-align: center; }
+.pt-facts > div:first-child { grid-column: 1 / -1; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--rule); }
+.pt-facts > div:nth-child(n+3) { border-left: 1px solid var(--rule); }
+.pt-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pt-facts .n { font-family: var(--serif); font-weight: 600; font-size: clamp(19px, 5.2vw, 28px); line-height: 1.1; color: var(--green); overflow-wrap: anywhere; padding: 0 6px; }
+.pt-soon { display: inline-block; margin-left: 8px; padding: 3px 9px; border-radius: 99px; box-shadow: inset 0 0 0 1px var(--muted); font-family: var(--sans); font-style: normal; font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); vertical-align: middle; }
+.pt-ask { margin-top: 26px; padding: 22px 20px 8px; }
+.pt-foot { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--green); font-size: 12px; color: var(--muted); text-align: center; }
+@media (min-width: 760px) {
+  .pt { padding: 28px 32px 96px; }
+  .pt-phones { margin: 30px 0 0; padding: 4px 0 22px; justify-content: center; overflow: visible; }
+  .pt-phones figure { width: 250px; }
+  .pt-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pt-facts > div:first-child { grid-column: auto; padding-bottom: 0; margin-bottom: 0; border-bottom: 0; }
+  .pt-facts > div + div { border-left: 1px solid var(--rule); }
+  .pt-wide { margin: 30px 0 0; padding: 0; }
+  .pt-scroll { margin: 0; padding: 4px 0 24px; overflow: visible; }
+  .pt-scroll img { min-width: 0; }
+  .pt-invite { grid-template-columns: 420px 1fr; gap: 40px; }
+  .pt-invite img { margin: 0; }
+}
