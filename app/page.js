@@ -10,11 +10,21 @@ async function getData() {
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
   );
 
-  const { data: entries } = await supabase
-    .from('entries')
-    .select('id, name, group1, group2a, group2b, group3a, group3b, group4, low_amateur, winning_score, status')
-    .eq('status', 'confirmed')
+  // After the 2027 lock-down the public key can only read the safe view `entries_public`.
+  // Before that migration runs the view does not exist, so fall back to the table.
+  const COLS = 'id, name, group1, group2a, group2b, group3a, group3b, group4, low_amateur, winning_score, status';
+  let { data: entries, error: viewError } = await supabase
+    .from('entries_public')
+    .select(COLS)
+    .eq('year', 2026)
     .order('name');
+  if (viewError) {
+    ({ data: entries } = await supabase
+      .from('entries')
+      .select(COLS)
+      .eq('status', 'confirmed')
+      .order('name'));
+  }
 
   // Pick counts: how many entries chose each golfer (across all six pick columns).
   const pickCounts = {};

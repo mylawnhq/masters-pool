@@ -20,10 +20,10 @@ export const POOL = {
   venmoHandle: 'Alex-Mendoza-7',
 
   // Shared access code from the invitation. Anyone with it can view the pool pages.
-  accessCode: 'augusta2027',
+  accessCode: 'MendozaPool2027',
 
   // false = preview mode: the entry form works end to end but saves nothing.
-  // Set true only after running scripts/migrations/2026-12-13-entries-2027.sql.
+  // Set true only after running scripts/migrations/2026-12-13-pool-2027.sql.
   entriesOpen: false,
 
   // Optional full-bleed photo behind the masthead, e.g. '/2027/hero.jpg'.

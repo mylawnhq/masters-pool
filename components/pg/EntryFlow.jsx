@@ -1,13 +1,10 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
-import { supabase } from '@/lib/supabase';
 import { POOL } from '@/data/pool2027';
 import { fmtPar } from '@/lib/pool2027-shared';
 import { EMAIL_KEY } from './WelcomeForm';
 
 const DRAFT_KEY = 'mmp2027_entry';
-const CODE_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
-const newCode = () => 'MP-' + Array.from({ length: 4 }, () => CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)]).join('');
 const WORD = ['', 'one', 'two', 'three'];
 const emptyPicks = () => Object.fromEntries(POOL.groups.map((g) => [g.key, []]));
 const split = (n) => { const i = n.indexOf(' '); return [n.slice(0, i), n.slice(i + 1)]; };
@@ -75,21 +72,16 @@ export default function EntryFlow() {
     e.preventDefault();
     if (todo || status !== 'draft') return;
     setError(''); setStatus('saving');
-    const payCode = code || newCode();
     try {
-      if (POOL.entriesOpen) {
-        const row = {
-          name: who.name.trim(), email: who.email.trim().toLowerCase(), phone: who.phone.trim() || null, venmo: who.venmo.trim(),
-          low_amateur: amateur, winning_score: String(score), status: 'pending_payment', submitted_at: new Date().toISOString(),
-          year: POOL.year, payment_code: payCode,
-        };
-        POOL.groups.forEach((g) => g.columns.forEach((col, i) => { row[col] = picks[g.key][i]; }));
-        const { error: err } = await supabase.from('entries').insert(row);
-        if (err) throw err;
-      }
-      setCode(payCode); setStatus('submitted');
+      const res = await fetch('/api/2027/entries', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...who, picks, amateur, score }),
+      });
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(out.error || '');
+      setCode(out.code); setStatus('submitted');
     } catch (err) {
-      setError('Your entry did not save. Check your connection and try again.');
+      setError(err.message || 'Your entry did not save. Check your connection and try again.');
       setStatus('draft');
     }
   };

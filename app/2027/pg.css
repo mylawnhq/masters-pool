@@ -229,3 +229,14 @@
   .pg-pay { grid-column: 3; margin-top: 0; }
   .pg-note { margin-top: -18px !important; }
 }
+
+/* ── Chairman's office ──────────────────────────────────── */
+.pg-pay-row { display: flex; align-items: flex-start; gap: 12px; padding: 10px 8px; border-top: 1px solid #d3c9ab; font-size: 14px; line-height: 1.4; cursor: pointer; }
+.pg-pay-row input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--green); flex-shrink: 0; }
+.pg-pill.paid { color: #fff; background: var(--green); box-shadow: none; }
+.pg-table { width: 100%; min-width: 720px; border-collapse: collapse; font-size: 14px; }
+.pg-table th, .pg-table td { height: 52px; padding: 0 10px; text-align: left; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+.pg-table thead th { height: 38px; font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.pg-table tbody th { font-weight: 600; }
+.pg-table tbody tr:nth-child(even) { background: rgba(122, 100, 48, .07); }
+.pg-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
