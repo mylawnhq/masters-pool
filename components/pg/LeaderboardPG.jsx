@@ -170,7 +170,7 @@ export default function LeaderboardPG({ pool }) {
                   {pool.mode !== 'none' && (
                     <div style={{ textAlign: 'right' }}>
                       <div className="pg-k">{pool.mode === 'earnings' ? 'Earnings' : 'To par'}</div>
-                      <div className="pg-serif" style={{ fontSize: 28, lineHeight: 1, fontWeight: 600, marginTop: 6 }}>
+                      <div style={{ fontSize: 22, lineHeight: 1, fontWeight: 600, marginTop: 8, fontVariantNumeric: 'lining-nums tabular-nums' }}>
                         {pool.mode === 'earnings' ? <CountUp value={mine.total} format={fmtMoney} /> : fmtPar(mine.total)}
                       </div>
                     </div>

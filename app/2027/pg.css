@@ -22,6 +22,8 @@
   min-height: 100dvh;
   color: var(--ink);
   font-family: var(--sans);
+  /* Level digits everywhere; the serif is for headline numbers only, data numbers use the sans. */
+  font-variant-numeric: lining-nums;
   background: radial-gradient(120% 70% at 50% 0%, var(--paper-hi) 0%, #f3eedf 62%, var(--paper-lo) 100%) fixed;
   -webkit-font-smoothing: antialiased;
 }
@@ -118,7 +120,7 @@
 .pg-name { flex: 1; min-width: 0; }
 .pg-name b { display: block; font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pg-name span { display: block; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pg-total { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+.pg-total { font-size: 15px; font-weight: 600; font-variant-numeric: lining-nums tabular-nums; text-align: right; }
 .pg-total.flash { animation: pg-flash 1.1s ease; }
 .pg-star { width: 44px; height: 44px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: #a9a28a; }
 .pg-star[aria-pressed='true'] { color: #c9a70f; }
@@ -129,8 +131,8 @@
 .pg-pick { display: flex; align-items: center; gap: 10px; min-height: 36px; border-top: 1px solid var(--rule); font-size: 14px; }
 .pg-pick .p { width: 34px; }
 .pg-pick .g { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pg-pick .s { width: 34px; text-align: right; font-family: var(--serif); font-size: 21px; line-height: 1; font-weight: 600; }
-.pg-pick .e { width: 84px; text-align: right; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pg-pick .s { width: 34px; text-align: right; font-size: 15px; font-weight: 700; font-variant-numeric: lining-nums tabular-nums; }
+.pg-pick .e { width: 84px; text-align: right; font-size: 13px; color: var(--muted); font-variant-numeric: lining-nums tabular-nums; }
 .pg-ink .pg-pick { border-top-color: #d3c9ab; }
 .pg-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--green); color: var(--green); font-size: 13px; font-weight: 600; }
 .pg-chip[aria-pressed='true'] { background: var(--green); color: #fff; }
