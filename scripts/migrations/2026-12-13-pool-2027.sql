@@ -47,8 +47,15 @@ begin
   end loop;
 end $$;
 alter table public.entries enable row level security;
-alter table public.patrons enable row level security;
-revoke all on public.entries, public.patrons, public.venmo_payments from anon, authenticated;
+revoke all on public.entries, public.venmo_payments from anon, authenticated;
+-- The patrons table only exists if last year's entry-flow SQL was run.
+do $$
+begin
+  if to_regclass('public.patrons') is not null then
+    alter table public.patrons enable row level security;
+    revoke all on public.patrons from anon, authenticated;
+  end if;
+end $$;
 
 -- 4. What the public site is allowed to see: confirmed entries, names and picks only.
 create or replace view public.entries_public as
