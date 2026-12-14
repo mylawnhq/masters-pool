@@ -32,19 +32,34 @@ export const POOL = {
   heroAlt: '',
 
   // Golfer groups. `columns` are the entries-table columns each pick is saved to.
-  // PLACEHOLDER FIELD: replace golfers and amateurs when the Chairman sets the 2027 groups.
+  // PLACEHOLDER FIELD: these are the real 2026 groups, used as stand-ins. Replace golfers and amateurs
+  // when the Chairman sets the 2027 groups, then set fieldIsSample to false.
   fieldIsSample: true,
   groups: [
     { key: 'g1', name: 'Group One', pick: 1, columns: ['group1'],
-      golfers: ['Scottie Scheffler', 'Rory McIlroy', 'Bryson DeChambeau', 'Jon Rahm', 'Xander Schauffele', 'Ludvig \u00c5berg'] },
+      golfers: [
+        "Scottie Scheffler", "Jon Rahm", "Rory McIlroy", "Bryson DeChambeau"] },
     { key: 'g2', name: 'Group Two', pick: 2, columns: ['group2a', 'group2b'],
-      golfers: ['Collin Morikawa', 'Tommy Fleetwood', 'Hideki Matsuyama', 'Jordan Spieth', 'Justin Thomas', 'Viktor Hovland', 'Cameron Young', 'Matt Fitzpatrick',
-        'Patrick Cantlay', 'Tyrrell Hatton', 'Brooks Koepka', 'Wyndham Clark', 'Tony Finau', 'Russell Henley', 'Sepp Straka', 'Justin Rose', 'Keegan Bradley', 'Min Woo Lee', 'Jason Day', 'Sahith Theegala'] },
+      golfers: [
+        "Xander Schauffele", "Ludvig \u00c5berg", "Cameron Young", "Matt Fitzpatrick", "Tommy Fleetwood", "Collin Morikawa",
+        "Justin Rose", "Jordan Spieth", "Brooks Koepka", "Hideki Matsuyama", "Russell Henley", "Chris Gotterup",
+        "Patrick Reed", "Robert MacIntyre", "Viktor Hovland", "Si Woo Kim", "Min Woo Lee", "Justin Thomas",
+        "Patrick Cantlay", "Adam Scott", "Akshay Bhatia", "Sepp Straka", "Jason Day", "Tyrrell Hatton",
+        "Jake Knapp"] },
     { key: 'g3', name: 'Group Three', pick: 2, columns: ['group3a', 'group3b'],
-      golfers: ['Shane Lowry', 'Corey Conners', 'Sungjae Im', 'Sam Burns', 'Max Homa', 'Cameron Smith', 'Akshay Bhatia', 'Robert MacIntyre',
-        'Tom Kim', 'Adam Scott', 'Will Zalatoris', 'Dustin Johnson', 'Patrick Reed', 'Sergio Garcia', 'Billy Horschel', 'Harris English', 'Denny McCarthy', 'Brian Harman', 'Nick Taylor', 'Si Woo Kim'] },
+      golfers: [
+        "Shane Lowry", "Sam Burns", "Corey Conners", "Nicolai H\u00f8jgaard", "Kurt Kitayama", "Jacob Bridgeman",
+        "Maverick McNealy", "Harris English", "Cameron Smith", "Gary Woodland", "Ben Griffin", "Daniel Berger",
+        "Sungjae Im", "Max Homa", "J.J. Spaun", "Rasmus H\u00f8jgaard", "Keegan Bradley", "Harry Hall",
+        "Marco Penge", "Alex Noren", "Ryan Gerard", "Nick Taylor", "Matt McCarty", "Aaron Rai",
+        "Brian Harman", "Samuel Stevens", "Ryan Fox", "Wyndham Clark", "Sergio Garc\u00eda", "Max Greyserman",
+        "Dustin Johnson", "Casey Jarvis", "Carlos Ortiz", "Tom McKibbin", "Haotong Li", "Nicolas Echavarria",
+        "Kristoffer Reitan", "Rasmus Neergaard-Petersen", "John Keefer", "Michael Kim", "Andrew Novak", "Aldrich Potgieter",
+        "Michael Brennan", "Sami Valimaki", "Davis Riley", "Charl Schwartzel", "Bubba Watson"] },
     { key: 'g4', name: 'Group Four', pick: 1, columns: ['group4'],
-      golfers: ['Zach Johnson', 'Danny Willett', 'Fred Couples', 'Vijay Singh', 'Mike Weir', 'Jos\u00e9 Mar\u00eda Olaz\u00e1bal'] },
+      golfers: [
+        "Zach Johnson", "Danny Willett", "Brian Campbell", "Vijay Singh", "\u00c1ngel Cabrera", "Naoyuki Kataoka",
+        "Mike Weir", "Fred Couples", "Jos\u00e9 Mar\u00eda Olaz\u00e1bal"] },
   ],
   amateurs: ['Amateur A', 'Amateur B', 'Amateur C', 'Amateur D'],
   winningScore: { min: -30, max: 10, start: -12 },

@@ -1,14 +1,11 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { usePathname, useRouter } from 'next/navigation';
 import { POOL } from '@/data/pool2027';
 
 const KEY = 'mmp2027_unlocked';
 
 /** Access-code screen in front of every /2027 page. Same idea as last year's pool code. */
 export default function Gate({ children }) {
-  const router = useRouter();
-  const pathname = usePathname();
   const [state, setState] = useState('checking');
   const [value, setValue] = useState('');
   const [error, setError] = useState(false);
@@ -24,8 +21,6 @@ export default function Gate({ children }) {
     if (value.trim().toLowerCase() !== POOL.accessCode.toLowerCase()) { setError(true); return; }
     try { localStorage.setItem(KEY, '1'); } catch {}
     setState('open');
-    // On a wide screen the picks page is the natural next stop; phones see the welcome page first.
-    if (pathname === '/2027' && window.innerWidth >= 980) router.push('/2027/enter');
   };
 
   if (state === 'open') return children;

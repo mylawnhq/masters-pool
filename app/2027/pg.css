@@ -316,6 +316,8 @@
 @keyframes pk-pop { 0% { transform: scale(.95); } 60% { transform: scale(1.03); } 100% { transform: scale(1); } }
 .pk-set { position: absolute; right: 0; top: 0; display: flex; align-items: center; gap: 8px; padding: 7px 14px 7px 10px; border-radius: 99px; background: var(--green); color: #fff; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; animation: pk-in .25s ease both; }
 .pk-set span { color: var(--yellow); }
+.pk-set.warn { position: fixed; z-index: 47; top: auto; right: auto; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: var(--red); white-space: nowrap; animation: none; box-shadow: 0 10px 20px -10px rgba(0, 0, 0, .5); }
+.pk-body.hold { pointer-events: none; }
 .pk-nav { display: flex; justify-content: space-between; margin-top: 18px; }
 .pk-nav button { min-height: 44px; }
 .pk-nav button:disabled { visibility: hidden; }
@@ -374,10 +376,10 @@
 }
 /* Long groups: the question stays pinned while the names scroll, and the tray fades the names beneath it. */
 @media (max-width: 939px) {
-  .pk-q.stick { position: sticky; top: 0; z-index: 6; margin: 0 -20px; padding: 10px 20px 14px; background: linear-gradient(180deg, rgba(245, 240, 228, .97) 78%, rgba(245, 240, 228, 0)); }
+  .pk-q.stick { position: sticky; top: 0; z-index: 6; margin: 0 -20px; padding: 10px 20px 14px; background: linear-gradient(180deg, #f5f0e4 calc(100% - 12px), rgba(245, 240, 228, 0)); }
   .pk-q h2 { font-size: clamp(28px, 7.4vw, 40px); }
   .pk-tiles { margin-top: 8px; }
-  .pk-tray::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 34px; pointer-events: none; background: linear-gradient(180deg, rgba(240, 234, 217, 0), rgba(240, 234, 217, .95)); }
+  .pk-tray::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 34px; pointer-events: none; background: linear-gradient(180deg, rgba(241, 236, 221, 0), rgba(241, 236, 221, 1)); }
 }
 .pk-q .pg-k b { font-weight: 600; }
 .pk-upnow { padding: 14px 0 2px; text-align: center; color: var(--green); }
@@ -386,7 +388,9 @@
 .pk-side.open { display: block; position: fixed; z-index: 46; left: 10px; right: 10px; bottom: calc(78px + env(safe-area-inset-bottom)); max-height: calc(100dvh - 120px); overflow: auto; animation: pk-up .3s cubic-bezier(.2, .7, .2, 1) both; }
 @keyframes pk-up { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 .pk-scrim { position: fixed; inset: 0; z-index: 44; background: rgba(31, 31, 27, .38); }
-.pk-tray { position: fixed; z-index: 45; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(246, 242, 231, .9); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-top: 1px solid var(--green); }
+.pk-tray { position: fixed; z-index: 45; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: #f1ecdd; border-top: 1px solid var(--green); }
+/* Some phone browsers float their own toolbar over the page. Carry the tray's paper down behind it so no names show through underneath. */
+.pk-tray::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 240px; background: #f1ecdd; }
 .pk-pips { display: flex; flex-direction: column; gap: 7px; min-height: 48px; justify-content: center; }
 .pk-pips .dots { display: flex; align-items: center; gap: 6px; }
 .pk-pips i { width: 13px; height: 13px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid #a9a58f; transition: all .25s ease; }
@@ -407,3 +411,30 @@
   .pk-rail button { font-size: 11px; }
 }
 @media (prefers-reduced-motion: reduce) { .pk-body, .pk-tile.on, .pk-set, .pk-slots .who em, .pk-stamp, .pk-score output, .pk-side.open { animation: none; } }
+
+.pg-new { display: inline-block; margin-left: 8px; padding: 2px 7px; border-radius: 99px; box-shadow: inset 0 0 0 1px var(--green); font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--green); vertical-align: middle; }
+
+/* Welcome: two doors, returning patron or first year. */
+.pg-doors { max-width: 720px; margin: 28px auto 0; text-align: left; }
+.pg-doors-pair { display: grid; gap: 12px; }
+.pg-door { display: flex; flex-direction: column; gap: 4px; padding: 18px 18px 20px; border-top: 3px solid var(--green); background: linear-gradient(180deg, #f1ead6, #e8dfc7); box-shadow: 0 22px 30px -24px rgba(60, 48, 20, .55), inset 0 0 0 1px #d6ccae; transition: transform .16s ease, box-shadow .2s ease, background .2s ease; }
+.pg-door:hover { transform: translateY(-2px); }
+.pg-door b { font-size: 30px; font-weight: 600; line-height: 1.05; color: var(--green); }
+.pg-door .d { margin-top: 4px; font-size: 14px; line-height: 1.45; color: var(--muted); }
+.pg-door.on { border-top-color: var(--yellow); background: linear-gradient(180deg, var(--green-hi), var(--green-lo)); box-shadow: 0 18px 26px -18px rgba(6, 50, 34, .8); }
+.pg-door.on b, .pg-door.on .pg-k { color: #fff; }
+.pg-door.on .d { color: #d5e6dc; }
+.pg-doors-pair:has(.on) .pg-door:not(.on) { opacity: .62; }
+.pg-doors-form { max-width: 420px; margin: 22px auto 0; animation: pk-in .3s ease both; }
+.pg-doors-note { display: grid; gap: 10px; margin-top: 14px; padding: 14px 16px 16px; border-top: 2px solid var(--green); background: rgba(122, 100, 48, .09); }
+.pg-doors-note p { margin: 0; font-size: 15px; line-height: 1.45; }
+@media (min-width: 620px) { .pg-doors-pair { grid-template-columns: 1fr 1fr; gap: 18px; } }
+@media (prefers-reduced-motion: reduce) { .pg-doors-form { animation: none; } }
+
+/* Long groups: a search box under the question, and a fourth column on wide screens. */
+.pk-find { position: relative; margin-top: 12px; max-width: 420px; }
+.pk-find input { width: 100%; box-sizing: border-box; min-height: 46px; padding: 0 42px 0 14px; border: 1px solid #cfc5a6; border-radius: 4px; background: rgba(255, 255, 255, .5); font: inherit; font-size: 16px; color: var(--ink); -webkit-appearance: none; appearance: none; }
+.pk-find input::placeholder { color: #74796f; }
+.pk-find input::-webkit-search-cancel-button { display: none; }
+.pk-find button { position: absolute; right: 2px; top: 1px; width: 44px; height: 44px; text-align: center; font-size: 22px; color: var(--muted); }
+@media (min-width: 1100px) { .pk-tiles.dense { grid-template-columns: repeat(4, minmax(0, 1fr)); } .pk-tiles.dense .pk-tile .l { font-size: 21px; } }

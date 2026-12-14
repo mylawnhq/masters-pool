@@ -86,6 +86,7 @@ export default function AdminPG({ sampleCsv }) {
   };
 
   const paidCount = entries.filter((e) => e.status === 'confirmed').length;
+  const newCount = entries.filter((e) => e.returning === false).length;
   const q = query.trim().toLowerCase();
   const shown = useMemo(() => entries.filter((e) => (filter === 'all' || (filter === 'paid') === (e.status === 'confirmed'))
     && (!q || [e.name, e.email, e.venmo, e.payment_code].some((v) => String(v || '').toLowerCase().includes(q)))), [entries, filter, q]);
@@ -119,6 +120,7 @@ export default function AdminPG({ sampleCsv }) {
         <div><div className="n">{entries.length - paidCount}</div><div className="pg-k" style={{ marginTop: 6 }}>Awaiting</div></div>
         <div><div className="n">{fmtMoney(paidCount * POOL.entryFee)}</div><div className="pg-k" style={{ marginTop: 6 }}>Collected</div></div>
       </div>
+      <p className="pg-muted" style={{ margin: '12px 0 0', fontSize: 14 }}><b style={{ color: 'var(--ink)' }}>{newCount}</b> first-year {newCount === 1 ? 'patron' : 'patrons'} &middot; <b style={{ color: 'var(--ink)' }}>{entries.length - newCount}</b> returning</p>
 
       <section className="pg-ink" style={{ marginTop: 28, padding: '20px 18px 18px' }}>
         <div className="pg-k y">Nightly step</div>
@@ -188,7 +190,7 @@ export default function AdminPG({ sampleCsv }) {
                 return (
                   <tr key={e.id}>
                     <td><span className={'pg-pill' + (paid ? ' paid' : ' wait')}>{paid ? 'Paid' : 'Awaiting'}</span></td>
-                    <th scope="row">{e.name}</th>
+                    <th scope="row">{e.name}{e.returning === false && <span className="pg-new">New</span>}</th>
                     <td>{e.venmo || '–'}</td>
                     <td style={{ fontVariantNumeric: 'tabular-nums', fontWeight: 600 }}>{e.payment_code || '–'}</td>
                     <td className="pg-muted">{e.email}</td>

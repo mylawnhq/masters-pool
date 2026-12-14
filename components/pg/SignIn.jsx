@@ -23,6 +23,7 @@ export default function SignIn() {
   const [note, setNote] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [emailOff, setEmailOff] = useState(false);
   const codeRef = useRef(null);
 
   useEffect(() => {
@@ -30,26 +31,28 @@ export default function SignIn() {
     setNext(safeNext(q.get('next')));
     const t = q.get('t');
     if (t) { setToken(t); setStep('link'); window.history.replaceState(null, '', window.location.pathname); }
-    try { setEmail(sessionStorage.getItem(EMAIL_KEY) || ''); } catch {}
+    let stored = '';
+    try { stored = sessionStorage.getItem(EMAIL_KEY) || ''; } catch {}
+    setEmail(stored);
+    // Arriving from the welcome page with an email already given: ask for the code straight away.
+    if (q.get('go') && stored && !t) { window.history.replaceState(null, '', window.location.pathname + (q.get('next') ? `?next=${encodeURIComponent(safeNext(q.get('next')))}` : '')); requestCode(stored); }
     fetch('/api/2027/patron/me').then((r) => r.json()).then((o) => { if (o.signedIn && !t) router.replace(safeNext(q.get('next'))); }).catch(() => {});
-  }, [router]);
+  }, [router]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (step === 'code') codeRef.current?.focus(); }, [step]);
 
   const run = async (fn) => { setBusy(true); setError(''); try { await fn(); } catch (e) { setError(e.message); } setBusy(false); };
   const done = () => { router.replace(next); router.refresh(); };
 
-  const askForCode = (e) => {
-    e?.preventDefault();
-    run(async () => {
-      const out = await post('/api/2027/patron/signin', { email });
-      try { sessionStorage.setItem(EMAIL_KEY, email.trim()); } catch {}
-      setCode(out.sampleCode || '');
-      setNote(out.emailOff
-        ? 'Sign-in emails are not switched on yet. Ask the Chairman for a code, then enter it here.'
-        : out.sampleCode ? 'Preview mode: no email was sent, so the code is filled in for you.' : `We sent a 6-digit code to ${email.trim()}. It works for 15 minutes.`);
-      setStep('code');
-    });
-  };
+  const requestCode = (address) => run(async () => {
+    const out = await post('/api/2027/patron/signin', { email: address });
+    try { sessionStorage.setItem(EMAIL_KEY, address.trim()); } catch {}
+    setCode(out.sampleCode || ''); setEmailOff(!!out.emailOff);
+    setNote(out.emailOff
+      ? 'Sign-in emails are not switched on yet. Ask the Chairman for a code, then enter it here.'
+      : out.sampleCode ? 'Preview mode: no email was sent, so the code is filled in for you.' : `We sent a 6-digit code to ${address.trim()}. It works for 15 minutes.`);
+    setStep('code');
+  });
+  const askForCode = (e) => { e?.preventDefault(); requestCode(email); };
   const checkCode = (e) => { e.preventDefault(); run(async () => { await post('/api/2027/patron/verify', { email, code }); done(); }); };
   const useLink = () => run(async () => { await post('/api/2027/patron/verify', { token }); done(); });
 
@@ -90,6 +93,7 @@ export default function SignIn() {
           {error && <p role="alert" className="pg-red pg-signin-msg">{error}</p>}
           <button type="submit" className="pg-btn" style={{ width: '100%', marginTop: 14 }} disabled={busy || code.length !== 6}>{busy ? 'Checking' : 'Sign in'}</button>
           <button type="button" className="pg-k pg-green pg-signin-alt" onClick={() => { setError(''); setCode(''); setStep('email'); }}>Use a different email or resend</button>
+          {emailOff && next === '/2027/enter' && <a href="/2027/enter" className="pg-k pg-green pg-signin-alt" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>Make my picks without signing in</a>}
         </form>
       )}
     </div>

@@ -14,6 +14,9 @@ import { EMAIL_KEY } from './WelcomeForm';
 const DRAFT_KEY = 'mmp2027_entry';
 const WORD = ['', 'one', 'two', 'three'];
 const emptyPicks = () => Object.fromEntries(POOL.groups.map((g) => [g.key, []]));
+/** Lower case with accents removed, so "hojgaard" finds "H\u00f8jgaard" and "aberg" finds "\u00c5berg". */
+const plain = (v) => v.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\u00f8/gi, 'o').toLowerCase();
+const LONG = 16; // groups bigger than this get a search box
 const split = (n) => { const i = n.indexOf(' '); return i < 0 ? ['', n] : [n.slice(0, i), n.slice(i + 1)]; };
 const STEPS = [...POOL.groups.map((g) => ({ id: g.key, kind: 'group', group: g, label: g.name })),
   { id: 'amateur', kind: 'amateur', label: 'Low amateur' }, { id: 'score', kind: 'score', label: 'Winning score' }, { id: 'sign', kind: 'sign', label: 'Sign your card' }];
@@ -34,6 +37,10 @@ export default function PickFlow() {
   const [signedIn, setSignedIn] = useState(null);
   const [sheet, setSheet] = useState(false);
   const [justSet, setJustSet] = useState('');
+  const [hold, setHold] = useState(false); // true for a moment after the step changes, so a stray tap cannot land on the new step
+  const [nudge, setNudge] = useState('');
+  const [find, setFind] = useState(''); // name filter, offered on long groups
+  const holdTimer = useRef(null);
   const timer = useRef(null);
   const stage = useRef(null);
 
@@ -63,7 +70,7 @@ export default function PickFlow() {
         setCode(out.entry.code || ''); setPaid(out.entry.status === 'paid'); setStatus('submitted'); setAt(STEPS.length - 1);
       }
     }).catch(() => setSignedIn(false));
-    return () => clearTimeout(timer.current);
+    return () => { clearTimeout(timer.current); clearTimeout(holdTimer.current); };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!loaded) return;
@@ -79,20 +86,34 @@ export default function PickFlow() {
   const emailOk = /^\S+@\S+\.\S+$/.test(who.email.trim());
   const detailTodo = !who.name.trim() ? 'Add your full name' : !emailOk ? 'Add your email' : !who.venmo.trim() ? 'Add your Venmo username' : '';
 
-  const go = (i) => { clearTimeout(timer.current); setJustSet(''); setAt(i); setSheet(false); requestAnimationFrame(() => stage.current?.scrollIntoView({ block: 'start', behavior: 'smooth' })); };
+  const go = (i) => {
+    clearTimeout(timer.current); clearTimeout(holdTimer.current);
+    setJustSet(''); setNudge(''); setFind(''); setAt(i); setSheet(false);
+    setHold(true); holdTimer.current = setTimeout(() => setHold(false), 450);
+    requestAnimationFrame(() => stage.current?.scrollIntoView({ block: 'start', behavior: 'smooth' }));
+  };
+  /** The Next button never skips an unfinished step: it says what is missing instead. Skip ahead is the explicit way past. */
+  const next = () => {
+    if (hold || justSet) return; // already on the way to the next step
+    if (allSet) { go(STEPS.length - 1); return; }
+    if (doneOf(step)) { go(nextAfter(at)); return; }
+    const left = step.kind === 'group' ? step.group.pick - picks[step.id].length : 0;
+    setNudge(step.kind === 'group' ? `Choose ${WORD[left] || left} more` : step.kind === 'amateur' ? 'Choose your low amateur' : 'Lock in a score');
+    clearTimeout(holdTimer.current); holdTimer.current = setTimeout(() => setNudge(''), 1800);
+  };
   /** Next unfinished step after this one, or the signing step when everything is chosen. */
   const nextAfter = (i, p = picks, a = amateur, sc = scoreSet) => { for (let k = i + 1; k < STEPS.length - 1; k++) if (!doneOf(STEPS[k], p, a, sc)) return k; const any = STEPS.findIndex((s) => s.kind !== 'sign' && !doneOf(s, p, a, sc)); return any < 0 ? STEPS.length - 1 : any; };
   const advanceSoon = (label, p, a, sc) => { setJustSet(label); clearTimeout(timer.current); timer.current = setTimeout(() => go(nextAfter(at, p, a, sc)), 750); };
 
   const toggle = (g, name) => {
-    if (locked) return;
+    if (locked || hold) return;
     const have = picks[g.key];
     const next = have.includes(name) ? have.filter((x) => x !== name) : have.length < g.pick ? [...have, name] : [...have.slice(1), name];
     const p = { ...picks, [g.key]: next };
     setPicks(p);
     if (next.length === g.pick && !have.includes(name)) advanceSoon(g.name, p, amateur, scoreSet); else { clearTimeout(timer.current); setJustSet(''); }
   };
-  const chooseAmateur = (a) => { if (locked) return; setAmateur(a); advanceSoon('Low amateur', picks, a, scoreSet); };
+  const chooseAmateur = (a) => { if (locked || hold) return; setAmateur(a); advanceSoon('Low amateur', picks, a, scoreSet); };
   const lockScore = () => { setScoreSet(true); go(nextAfter(at, picks, amateur, true)); };
 
   const submit = async (e) => {
@@ -159,8 +180,8 @@ export default function PickFlow() {
   );
 
   /* ---------- the stage: one question ---------- */
-  const tiles = (names, isOn, onPick, full) => (
-    <div className={'pk-tiles' + (full ? ' full' : '')}>
+  const tiles = (names, isOn, onPick, full, dense) => (
+    <div className={'pk-tiles' + (full ? ' full' : '') + (dense ? ' dense' : '')}>
       {names.map((name) => {
         const on = isOn(name); const [f, l] = split(name);
         return (
@@ -175,14 +196,23 @@ export default function PickFlow() {
   let body;
   if (step.kind === 'group') {
     const g = step.group; const have = picks[g.key];
+    const q = plain(find.trim());
+    const shown = q ? g.golfers.filter((n) => plain(n).includes(q)) : g.golfers;
     body = (
       <>
         <div className="pk-q stick">
           <div className="pg-k">{g.name} &middot; {g.golfers.length} golfers &middot; <b className={have.length === g.pick ? 'pg-green' : ''}>{have.length} of {g.pick} chosen</b></div>
           <h2 className="pg-serif">Pick {WORD[g.pick]} from {g.name}</h2>
+          {g.golfers.length > LONG && (
+            <div className="pk-find">
+              <input type="search" aria-label={`Find a golfer in ${g.name}`} placeholder="Find a golfer" autoComplete="off" autoCorrect="off" spellCheck={false} enterKeyHint="search" value={find} onChange={(e) => setFind(e.target.value)} />
+              {find && <button type="button" aria-label="Clear search" onClick={() => setFind('')}>&times;</button>}
+            </div>
+          )}
         </div>
-        {tiles(g.golfers, (n) => have.includes(n), (n) => toggle(g, n), have.length === g.pick)}
-        {POOL.fieldIsSample && <p className="pg-muted pk-fine">Sample field. The {POOL.year} groups load when the Chairman sets them.</p>}
+        {tiles(shown, (n) => have.includes(n), (n) => toggle(g, n), have.length === g.pick, g.golfers.length > 30)}
+        {q && shown.length === 0 && <p className="pg-muted pk-fine">Nobody in {g.name} matches &ldquo;{find.trim()}&rdquo;.</p>}
+        {POOL.fieldIsSample && <p className="pg-muted pk-fine">Last year&rsquo;s groups, shown as a stand-in. The {POOL.year} groups load when the Chairman sets them.</p>}
       </>
     );
   } else if (step.kind === 'amateur') {
@@ -267,9 +297,10 @@ export default function PickFlow() {
               </button>
             ))}
           </nav>
-          <div className="pk-body" key={step.id + status}>
+          <div className={'pk-body' + (hold ? ' hold' : '')} key={step.id + status}>
             {body}
             {justSet && <div className="pk-set" role="status"><span>&#10003;</span> {justSet} set</div>}
+            {nudge && <div className="pk-set warn" role="alert">{nudge}</div>}
           </div>
           {status === 'draft' && step.kind !== 'sign' && (
             <div className="pk-nav">
@@ -287,7 +318,7 @@ export default function PickFlow() {
           <span className="dots">{slots.map((s, i) => <i key={i} className={(s.name ? 'on' : '') + (s.stepIndex === at ? ' here' : '')} />)}<i className={'sq' + (amateur ? ' on' : '')} /><i className={'sq' + (scoreSet ? ' on' : '')} /></span>
           <span className="pg-k">{sheet ? 'Close card' : `${count} of ${total} · view card`}</span>
         </button>
-        {status === 'draft' && step.kind !== 'sign' && <button type="button" className="pg-btn" onClick={() => go(allSet ? STEPS.length - 1 : (doneOf(step) ? nextAfter(at) : Math.min(at + 1, STEPS.length - 1)))}>{allSet ? 'Sign' : 'Next'}</button>}
+        {status === 'draft' && step.kind !== 'sign' && <button type="button" className="pg-btn" onClick={next}>{allSet ? 'Sign' : 'Next'}</button>}
       </div>
       {sheet && <button type="button" className="pk-scrim" aria-label="Close card" onClick={() => setSheet(false)} />}
     </div>
