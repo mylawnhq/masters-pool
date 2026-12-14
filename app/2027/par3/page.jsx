@@ -1,7 +1,14 @@
 import Link from 'next/link';
 import { POOL } from '@/data/pool2027';
 
-export const metadata = { title: `Par 3 Challenge · ${POOL.host} ${POOL.poolName} ${POOL.year}` };
+// What shows when the game's link is texted or posted. The picture is opengraph-image.jpg in this folder.
+const BLURB = 'Four par 3s. Pick a club, time the swing, post a score.';
+export const metadata = {
+  title: `Par 3 Challenge · ${POOL.host} ${POOL.poolName} ${POOL.year}`,
+  description: BLURB,
+  openGraph: { title: 'Par 3 Challenge', description: BLURB, type: 'website', siteName: `${POOL.host} ${POOL.poolName}` },
+  twitter: { card: 'summary_large_image', title: 'Par 3 Challenge', description: BLURB },
+};
 
 /**
  * The Par 3 Challenge, a self-contained game served from /public/par3 and shown in a frame.
