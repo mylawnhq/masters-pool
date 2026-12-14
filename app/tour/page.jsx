@@ -74,10 +74,11 @@ export default function Tour() {
         <section className="pt-sec" id="picks">
           <div className="pt-num">Two</div>
           <h2>Making picks</h2>
-          <p>Same format as last year: six golfers across four groups, plus low amateur and the winning score as tiebreakers. A phone steps through one group at a time. A computer shows all four side by side.</p>
+          <p>Same format as last year: six golfers across four groups, plus low amateur and the winning score as tiebreakers. Patrons answer one question at a time, and a scorecard beside the picks fills in as they go, so nobody misses a tiebreaker or the payment step.</p>
           <p className="pg-muted" style={{ fontSize: 14 }}>The golfers showing now are placeholders. The real groups go in when the field is set in April.</p>
           <div className="pt-phones">
             <Phone src="picks" label="One group at a time" />
+            <Phone src="card" label="Your card" />
             <Phone src="tiebreak" label="Tiebreakers" />
           </div>
           <Wide src="enter-desktop" w="1600" h="1075" label="On a computer" />

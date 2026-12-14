@@ -9,7 +9,7 @@ import { EMAIL_KEY } from './WelcomeForm';
  * Picks, one decision at a time, with the patron's card always in view.
  * The stage shows a single question (a group, a tiebreaker, or signing the card). The card lists
  * every slot still to fill, so nobody misses the tiebreakers or the payment step. Same data,
- * same draft key and same submit route as EntryFlow.
+ * Drafts are kept on the device under DRAFT_KEY; submitting posts to /api/2027/entries.
  */
 const DRAFT_KEY = 'mmp2027_entry';
 const WORD = ['', 'one', 'two', 'three'];
@@ -177,7 +177,7 @@ export default function PickFlow() {
     const g = step.group; const have = picks[g.key];
     body = (
       <>
-        <div className="pk-q">
+        <div className="pk-q stick">
           <div className="pg-k">{g.name} &middot; {g.golfers.length} golfers &middot; <b className={have.length === g.pick ? 'pg-green' : ''}>{have.length} of {g.pick} chosen</b></div>
           <h2 className="pg-serif">Pick {WORD[g.pick]} from {g.name}</h2>
         </div>
@@ -255,7 +255,7 @@ export default function PickFlow() {
         <p className="pk-hello"><b className="pg-serif">{first ? `Welcome back, ${first}.` : 'You are signed in.'}</b>{me.history?.[0] ? ` Last time out you finished ${me.history[0].finish}${me.history[0].entries ? ` of ${me.history[0].entries}` : ''}.` : ''}</p>
       )}
       {signedIn === false && status === 'draft' && (
-        <p className="pk-hello">Entered before? <a href="/2027/signin?next=/2027/picks" className="pg-green">Sign in</a> to bring back your name and Venmo.</p>
+        <p className="pk-hello">Entered before? <a href="/2027/signin?next=/2027/enter" className="pg-green">Sign in</a> to bring back your name and Venmo.</p>
       )}
 
       <div className="pk-grid">
