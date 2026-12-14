@@ -411,15 +411,25 @@ for (let id of ["left", "right", "long", "short", "draw", "fade"]) {
   let el = $(id),
     wait,
     rep;
+  // Pool fix (not in the v1.13 source): a fast double tap could start a second hold before the
+  // first one was released, which overwrote the first timer and left it repeating forever.
+  // Every press now cancels any earlier one, and every way a press can end stops the repeat.
+  const stop = () => {
+    clearTimeout(wait);
+    clearInterval(rep);
+    wait = rep = 0;
+  };
   el.onpointerdown = (e) => {
-    el.setPointerCapture(e.pointerId);
+    stop();
+    try {
+      el.setPointerCapture(e.pointerId);
+    } catch {}
     change(id);
     wait = setTimeout(() => (rep = setInterval(() => change(id), 65)), 320);
   };
-  el.onlostpointercapture = () => {
-    clearTimeout(wait);
-    clearInterval(rep);
-  };
+  el.onpointerup = el.onpointercancel = el.onlostpointercapture = stop;
+  addEventListener("blur", stop);
+  document.addEventListener("visibilitychange", stop);
   el.onclick = (e) => {
     if (!e.detail) change(id);
   };

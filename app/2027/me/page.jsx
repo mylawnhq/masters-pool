@@ -8,7 +8,7 @@ export const metadata = { title: `My page · ${POOL.host} ${POOL.poolName} ${POO
 export default function MePage() {
   return (
     <>
-      <div className="pg-wrap">
+      <div className="pg-wrap pg-compact">
         <Masthead current="/2027/me" left="Your page" right={`Picks due ${POOL.deadlineShort}`} />
         <PatronCard />
       </div>

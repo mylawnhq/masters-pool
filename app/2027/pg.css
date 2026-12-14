@@ -275,7 +275,8 @@
 .pg-me-form { display: grid; gap: 14px; max-width: 420px; margin-top: 14px; }
 
 /* The one thing a patron without an entry should do next: centred, with a slow pulse to catch the eye. */
-.pg-me-cta { text-align: center; padding: 6px 0 10px; }
+.pg-me-cta { text-align: center; padding: 18px 0 2px; }
+.pg-me-cta p { margin: 12px 0 0; font-size: 13px; }
 .pg-me-cta .pg-btn { min-width: 240px; }
 .pg-pulse { position: relative; animation: pg-pulse 2.2s ease-in-out infinite; }
 .pg-pulse::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 0 rgba(11, 91, 62, .45); animation: pg-ring 2.2s ease-out infinite; pointer-events: none; }
@@ -438,3 +439,13 @@
 .pk-find input::-webkit-search-cancel-button { display: none; }
 .pk-find button { position: absolute; right: 2px; top: 1px; width: 44px; height: 44px; text-align: center; font-size: 22px; color: var(--muted); }
 @media (min-width: 1100px) { .pk-tiles.dense { grid-template-columns: repeat(4, minmax(0, 1fr)); } .pk-tiles.dense .pk-tile .l { font-size: 21px; } }
+
+/* Phones: a shorter masthead on pages where the first action matters more than the title. */
+@media (max-width: 759px) {
+  .pg-compact { padding-top: 14px; }
+  .pg-compact .pg-dateline { display: none; }
+  .pg-compact .pg-title { padding: 10px 0 12px; }
+  .pg-compact .pg-title .host { font-size: 17px; }
+  .pg-compact .pg-title h1 { font-size: 34px; }
+  .pg-compact .pg-me { margin-top: 18px; }
+}

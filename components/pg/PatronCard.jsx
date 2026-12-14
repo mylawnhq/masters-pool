@@ -48,6 +48,13 @@ export default function PatronCard() {
         <div className="pg-k">Patron&rsquo;s card</div>
         <h2 className="pg-h2" style={{ marginTop: 4 }}>{patron.name || 'Welcome'}</h2>
         <div className="pg-muted" style={{ marginTop: 6, fontSize: 14, overflowWrap: 'anywhere' }}>{patron.email}</div>
+        {/* The next thing to do sits right under the name, where it cannot hide behind the tab bar on a phone. */}
+        {!entry && (
+          <div className="pg-me-cta">
+            <Link href="/2027/enter" className="pg-btn pg-pulse">Make my picks</Link>
+            <p className="pg-muted">Picks are due {POOL.deadlineLabel}.</p>
+          </div>
+        )}
       </div>
 
       <div className="pg-facts" style={{ marginTop: 22 }}>
@@ -56,15 +63,10 @@ export default function PatronCard() {
         <div><div className="n">{entry ? (entry.status === 'paid' ? 'Paid' : 'Due') : '—'}</div><div className="pg-k" style={{ marginTop: 6 }}>{POOL.year} entry</div></div>
       </div>
 
-      <section className="pg-me-sec">
-        <h3 className="pg-me-h">{POOL.year} entry</h3>
-        {!entry && (
-          <div className="pg-me-cta">
-            <p className="pg-muted" style={{ margin: '8px 0 0' }}>{first ? `${first}, you have` : 'You have'} not made your picks yet. They are due {POOL.deadlineLabel}.</p>
-            <Link href="/2027/enter" className="pg-btn pg-pulse" style={{ marginTop: 18 }}>Make my picks</Link>
-          </div>
-        )}
-        {entry && (
+      {entry && (
+        <section className="pg-me-sec">
+          <h3 className="pg-me-h">{POOL.year} entry</h3>
+
           <>
             <ul className="pg-me-rows">
               {POOL.groups.map((g) => (
@@ -82,8 +84,8 @@ export default function PatronCard() {
                 </div>
               )}
           </>
-        )}
-      </section>
+        </section>
+      )}
 
       <section className="pg-me-sec">
         <h3 className="pg-me-h">Your record</h3>
