@@ -1,0 +1,21 @@
+import Link from 'next/link';
+import { POOL } from '@/data/pool2027';
+
+export const metadata = { title: `Par 3 Challenge · ${POOL.host} ${POOL.poolName} ${POOL.year}` };
+
+/**
+ * The Par 3 Challenge, a self-contained game served from /public/par3 and shown in a frame.
+ * The game keeps its own dark look; the pool supplies only the strip along the top to get back.
+ * Practice rounds only for now: ranked rounds need patron sign-in and the /api/par3 scoring route.
+ */
+export default function Par3() {
+  return (
+    <div className="pg-par3">
+      <div className="pg-par3-bar">
+        <Link href="/2027" className="pg-k">&lsaquo; Back to the pool</Link>
+        <span className="pg-k">Practice rounds &middot; ranked play opens Masters week</span>
+      </div>
+      <iframe src="/par3/index.html" title="Par 3 Challenge" allow="fullscreen" allowFullScreen />
+    </div>
+  );
+}

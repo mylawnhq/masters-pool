@@ -246,3 +246,11 @@
 .pg-bubble { margin: 0; padding: 14px 16px; border-radius: 20px 20px 20px 6px; background: #e6dec6; font-size: 15px; line-height: 1.45; overflow-wrap: anywhere; }
 .pg-back { margin: 18px 0 0; padding: 14px 16px; border-top: 2px solid var(--green); background: rgba(122, 100, 48, .07); font-size: 14px; line-height: 1.5; }
 .pg-back b { font-family: var(--serif); font-size: 22px; font-weight: 600; color: var(--green); display: block; }
+
+/* Par 3 Challenge: the game fills the screen under a thin strip that leads back to the pool. */
+.pg-par3 { position: fixed; inset: 0; z-index: 30; display: flex; flex-direction: column; background: #092f25; }
+.pg-par3-bar { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; padding: 0 14px; padding-top: env(safe-area-inset-top); background: var(--paper); border-bottom: 1px solid var(--green); }
+.pg-par3-bar a { display: flex; align-items: center; min-height: 40px; color: var(--green); }
+.pg-par3-bar span { text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pg-par3 iframe { flex: 1 1 auto; display: block; width: 100%; min-height: 0; border: 0; }
+@media (max-width: 520px) { .pg-par3-bar span { display: none; } }

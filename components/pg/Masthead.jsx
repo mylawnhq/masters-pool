@@ -5,6 +5,7 @@ const LINKS = [
   { href: '/2027', label: 'Home' },
   { href: '/2027/leaderboard', label: 'Leaderboard' },
   { href: '/2027/enter', label: 'My entry' },
+  { href: '/2027/par3', label: 'Par 3' },
 ];
 
 /** Newspaper masthead. `current` is the active href; `left`/`right` fill the dateline. */

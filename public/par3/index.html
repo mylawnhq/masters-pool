@@ -1,0 +1,1695 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"
+    />
+    <title>Par 3 Challenge · Mendoza Masters Pool</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #092f25;
+        color: #fff;
+        font:
+          14px Arial,
+          sans-serif;
+        overflow: hidden;
+        touch-action: manipulation;
+        user-select: none;
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+      button {
+        min-height: 40px;
+        padding: 0 14px;
+        border-radius: 9px;
+        font-weight: 600;
+      }
+      button:hover {
+        background: #ffffff21;
+      }
+      button:active {
+        transform: scale(0.97);
+      }
+      button:disabled {
+        opacity: 0.48;
+      }
+      button:focus-visible {
+        outline: 2px solid gold;
+      }
+      b {
+        font-weight: 600;
+      }
+      small,
+      .tag {
+        font: bold 10px Arial;
+        letter-spacing: 1.65px;
+        text-transform: uppercase;
+        color: #dcdeda;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: Georgia, serif;
+        font-weight: 400;
+      }
+      h1 {
+        font-size: 24px;
+      }
+      h2 {
+        font-size: 27px;
+      }
+      header,
+      nav,
+      .row,
+      .stack,
+      .glass,
+      #hud,
+      #wind,
+      .control,
+      #actions {
+        display: flex;
+        align-items: center;
+      }
+      header {
+        padding: 0 2.5%;
+        height: 72px;
+        gap: 15px;
+        background: #07382b;
+        border-bottom: 1px solid #eaca7144;
+      }
+      nav {
+        margin-left: auto;
+        gap: 8px;
+      }
+      .stack {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+      }
+      header small,
+      .gold,
+      #holeNum,
+      #windArrow {
+        color: #f9da82;
+      }
+      .outline {
+        border: 1px solid #ffffff40;
+      }
+      #stage {
+        height: calc(100dvh - 72px);
+        position: relative;
+        isolation: isolate;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+      }
+      #shade {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          #06211626,
+          transparent 30%,
+          transparent 62%,
+          #061e1766
+        );
+        pointer-events: none;
+      }
+      .glass,
+      #hud,
+      #wind {
+        background: #062e25ed;
+        box-shadow: 0 4px 25px #061f2129;
+        border: 1px solid #ffffff30;
+        border-radius: 15px;
+        backdrop-filter: blur(12px);
+      }
+      #hud,
+      #wind {
+        position: absolute;
+        top: 21px;
+        padding: 14px 18px;
+        gap: 16px;
+      }
+      #hud {
+        left: 2.5%;
+      }
+      #wind {
+        right: 2.5%;
+      }
+      #holeNum {
+        font: 42px Georgia;
+        border-right: 1px solid #ffffff42;
+        padding-right: 16px;
+      }
+      #details {
+        color: #fff;
+        font-size: 14px;
+      }
+      #windArrow {
+        font-size: 32px;
+        border: 1px solid #ffffff70;
+        border-radius: 50%;
+        width: 46px;
+        height: 46px;
+        display: grid;
+        place-items: center;
+      }
+      #pin {
+        position: absolute;
+        transform: translate(-50%, -112%);
+        pointer-events: none;
+        border-radius: 7px;
+        background: #052e25d9;
+        color: white;
+        padding: 6px 10px;
+        font: bold 12px Arial;
+        white-space: nowrap;
+      }
+      #pin:after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        left: calc(50% - 5px);
+        border-top: 5px solid #052e25d9;
+        border-inline: 5px solid transparent;
+      }
+      #actions {
+        position: absolute;
+        right: 2.5%;
+        top: 123px;
+        gap: 6px;
+      }
+      #actions button,
+      #holePick {
+        background: #082e25da;
+        border-radius: 9px;
+      }
+      #holePick {
+        position: absolute;
+        left: 2.5%;
+        top: 130px;
+        padding: 10px;
+      }
+      option {
+        background: #09382b;
+      }
+      #dock {
+        position: absolute;
+        bottom: max(18px, env(safe-area-inset-bottom));
+        left: 50%;
+        transform: translateX(-50%);
+        width: min(940px, 96%);
+        padding: 14px 17px;
+        display: grid;
+        grid-template-columns: 1.05fr 1fr 1fr 2fr;
+        gap: 16px;
+      }
+      .control {
+        justify-content: space-between;
+        border-right: 1px solid #ffffff30;
+        padding-right: 10px;
+        text-align: center;
+      }
+      .control button {
+        font-size: 23px;
+        padding: 0;
+        width: 34px;
+        height: 48px;
+      }
+      .control b {
+        display: block;
+        font-size: 19px;
+        margin: 4px 0;
+        white-space: nowrap;
+      }
+      .control small {
+        letter-spacing: 1px;
+      }
+      .control span {
+        font-size: 12px;
+        color: #d1ded2;
+      }
+      #meter {
+        position: relative;
+        height: 14px;
+        background: linear-gradient(90deg, #6a917b, #ffe080);
+        border-radius: 4px;
+        margin: 9px 1px;
+        background-size: 100%;
+      }
+      #meter.accuracy {
+        background: linear-gradient(
+          90deg,
+          #da7150,
+          #ebcd71 32%,
+          #82d492 46% 54%,
+          #ebcd71 68%,
+          #da7150
+        );
+      }
+      #meter:before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(
+          90deg,
+          #15332755 0px 1px,
+          transparent 1px 10%
+        );
+      }
+      #locked {
+        display: none;
+      }
+      #meter.accuracy #locked {
+        display: block;
+        position: absolute;
+        left: 0;
+        bottom: -6px;
+        height: 3px;
+        background: #ffdb76;
+        border-radius: 4px;
+      }
+      #locked::after {
+        content: "";
+        position: absolute;
+        right: -3px;
+        top: -2px;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #ffe595;
+      }
+      #meter.accuracy::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: #114035;
+        transform: translateX(-50%);
+      }
+      #swing {
+        touch-action: none;
+        -webkit-touch-callout: none;
+      }
+      #needle {
+        transform: translateX(-50%);
+        z-index: 1;
+        position: absolute;
+        width: 4px;
+        background: #fff;
+        height: 22px;
+        top: -4px;
+        left: 0;
+        box-shadow: 0 0 4px #06231d;
+      }
+      #target {
+        position: absolute;
+        top: -4px;
+        border-top: 5px solid white;
+        border-left: 4px solid transparent;
+        border-right: 4px solid transparent;
+      }
+      #swing,
+      .primary {
+        background: #ffdc79;
+        color: #143629;
+        width: 100%;
+        font-weight: 700;
+        letter-spacing: 0.4px;
+      }
+      #swing:hover,
+      .primary:hover {
+        background: #ffe597;
+      }
+      .row {
+        justify-content: space-between;
+        gap: 8px;
+      }
+      #notice {
+        position: absolute;
+        left: 50%;
+        top: 26%;
+        transform: translateX(-50%);
+        padding: 10px 16px;
+        max-width: 90%;
+        width: max-content;
+        text-align: center;
+        pointer-events: none;
+      }
+      dialog {
+        background: #073d31;
+        color: #fff;
+        width: min(480px, 95%);
+        padding: 24px;
+        border: 1px solid #9dba94;
+        border-radius: 18px;
+        max-height: 92dvh;
+        overflow: auto;
+        user-select: text;
+      }
+      dialog::backdrop {
+        background: #041c1780;
+        backdrop-filter: blur(4px);
+      }
+      dialog p {
+        line-height: 1.55;
+        margin: 14px 0;
+        color: #e0ebe3;
+      }
+      dialog h2 {
+        color: #ffdf8d;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 16px 0;
+        font-size: 13px;
+      }
+      td,
+      th {
+        padding: 10px 3px;
+        border-bottom: 1px solid #ffffff22;
+        text-align: right;
+      }
+      td:first-child,
+      th:first-child {
+        text-align: left;
+      }
+      a {
+        color: #ffe194;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      #score {
+        padding: 9px 14px;
+        border-left: 1px solid #ffffff33;
+        font: 24px Georgia;
+        color: #ffe398;
+      }
+      .mobile {
+        display: none;
+      }
+      @media (max-width: 780px) {
+        header {
+          height: 58px;
+          gap: 7px;
+        }
+        header svg {
+          width: 25px;
+        }
+        h1 {
+          font-size: 18px;
+        }
+        header small {
+          font-size: 8px;
+          letter-spacing: 1px;
+        }
+        nav {
+          gap: 1px;
+        }
+        nav button {
+          padding: 0 7px;
+          font-size: 12px;
+        }
+        #score {
+          padding: 5px 7px;
+          font-size: 18px;
+        }
+        #stage {
+          height: calc(100dvh - 58px);
+        }
+        #hud,
+        #wind {
+          top: 10px;
+          gap: 8px;
+          padding: 10px;
+        }
+        #windArrow {
+          width: 30px;
+          height: 30px;
+          font-size: 21px;
+        }
+        #wind small,
+        #hud small {
+          font-size: 8px;
+          letter-spacing: 0.7px;
+        }
+        #holeNum {
+          font-size: 28px;
+          padding-right: 8px;
+        }
+        #hud h2 {
+          font-size: 17px;
+        }
+        #details,
+        #wind {
+          font-size: 11px;
+        }
+        #actions button {
+          padding: 0 7px;
+        }
+        #actions,
+        #holePick {
+          top: 90px;
+          font-size: 12px;
+        }
+        #dock {
+          grid-template-columns: repeat(3, 1fr);
+          padding: 8px;
+          gap: 5px;
+          bottom: 7px;
+        }
+        .control {
+          padding: 0;
+          min-width: 0;
+        }
+        .control button {
+          width: 28px;
+          min-width: 24px;
+        }
+        .control b {
+          font-size: 15px;
+        }
+        .control small,
+        .control span {
+          font-size: 10px;
+        }
+        .control:nth-child(3) {
+          border: none;
+        }
+        #swingArea {
+          grid-column: 1/-1;
+          padding: 4px 6px;
+        }
+        .desktop {
+          display: none;
+        }
+        .mobile {
+          display: inline;
+        }
+        #notice {
+          top: 30%;
+        }
+      }
+      @media (max-height: 590px) {
+        header {
+          height: 42px;
+        }
+        header svg,
+        header small,
+        #holeNum {
+          display: none;
+        }
+        h1 {
+          font-size: 17px;
+        }
+        #stage {
+          height: calc(100dvh - 42px);
+        }
+        #hud,
+        #wind {
+          top: 5px;
+          padding: 5px 9px;
+        }
+        #hud h2 {
+          font-size: 16px;
+        }
+        #hud small {
+          display: none;
+        }
+        #actions,
+        #holePick {
+          top: 64px;
+        }
+        #dock {
+          grid-template-columns: 1fr 1fr 1fr 1.65fr;
+          padding: 5px;
+          bottom: 4px;
+          gap: 4px;
+        }
+        #swingArea {
+          grid-column: auto;
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 6px;
+          align-items: center;
+        }
+        #swingArea .row {
+          grid-column: 1;
+          grid-row: 1;
+          justify-content: center;
+        }
+        #swingArea #phase {
+          display: none;
+        }
+        #swingArea #meter {
+          grid-row: 2;
+          grid-column: 1;
+          margin: 0 1px 7px;
+        }
+        #swingArea #swing {
+          grid-column: 2;
+          grid-row: 1/3;
+        }
+        #swing {
+          font-size: 12px;
+          padding: 3px;
+        }
+        .control b {
+          font-size: 14px;
+        }
+        .control {
+          padding: 0;
+        }
+        #notice {
+          top: 22%;
+        }
+      }
+      @media (max-width: 390px) {
+        #actions button {
+          font-size: 11px;
+          padding: 0 5px;
+        }
+        #holePick {
+          padding: 6px;
+        }
+        header svg {
+          display: none;
+        }
+        #hud h2 {
+          font-size: 15px;
+        }
+        #windArrow {
+          width: 24px;
+          height: 24px;
+        }
+        #wind,
+        #hud {
+          padding: 7px;
+        }
+        #wind small {
+          letter-spacing: 0;
+        }
+      }
+      #pulse {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0;
+        background: radial-gradient(
+          ellipse at center,
+          transparent 42%,
+          #061b16ac 100%
+        );
+      }
+      #replayBar {
+        position: absolute;
+        top: 4%;
+        left: 50%;
+        transform: translateX(-50%);
+        gap: 16px;
+        padding: 6px 12px;
+        max-width: 95%;
+        width: max-content;
+      }
+      #replayName {
+        font: 18px Georgia;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      #endReplay {
+        white-space: nowrap;
+      }
+      body.replaying #stage > :not(canvas, #pulse, #replayBar, #shade) {
+        display: none !important;
+      }
+      body.replaying header {
+        pointer-events: none;
+        visibility: hidden;
+      }
+      body.replaying #stage {
+        position: fixed;
+        inset: 0;
+        height: 100dvh;
+      }
+      body.replaying canvas {
+        pointer-events: none;
+      }
+      #moments h3 {
+        margin: 18px 0 7px;
+        color: #ffe08d;
+        font-size: 21px;
+      }
+      .highlight {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 8px;
+        text-align: left;
+        border-bottom: 1px solid #ffffff22;
+        border-radius: 0;
+      }
+      .highlight span {
+        font-size: 13px;
+        overflow-wrap: anywhere;
+      }
+      .highlight b {
+        font-size: 12px;
+        color: #ffe08d;
+        white-space: nowrap;
+      }
+      header {
+        background: linear-gradient(112deg, #062a21, #074436 56%, #042c24);
+        box-shadow: inset 0 -1px #e6bb5f70;
+      }
+      #hud,
+      #wind,
+      #dock,
+      #replayBar {
+        background: linear-gradient(120deg, #04271ff7, #07392ff0);
+        border: 1px solid #f7e8c147;
+        box-shadow: 0 6px 26px #001c1760;
+      }
+      #hud,
+      #wind {
+        border-radius: 11px;
+      }
+      #actions button,
+      #holePick {
+        box-shadow: 0 3px 12px #132e222e;
+      }
+      #holeNum {
+        font-variant-numeric: lining-nums;
+      }
+      #windArrow {
+        background:
+          radial-gradient(circle, #183e32 46%, transparent 50%),
+          repeating-conic-gradient(#c6b78155 0 2deg, transparent 2deg 30deg);
+      }
+      #shade {
+        background: linear-gradient(
+          #0e211418,
+          transparent 20%,
+          transparent 64%,
+          #031c174f
+        );
+      }
+      #pin {
+        border-radius: 5px;
+        background: #072b24f2;
+        border-top: 2px solid #f6d479;
+      }
+      #track {
+        display: none;
+      }
+      #meter {
+        background: linear-gradient(
+          90deg,
+          #358a69,
+          #5bbe85 60%,
+          #c4d55d 82%,
+          #ffc45b 96%,
+          #ed8159
+        );
+        box-shadow:
+          0 0 0 2px #ffffff22,
+          inset 0 1px 3px #0004;
+      }
+      #meter:not(.accuracy) #mask {
+        position: absolute;
+        inset: 0;
+        left: var(--fill, 0%);
+        background: #001d1866;
+      }
+      #meter:before {
+        z-index: 1;
+        background:
+          repeating-linear-gradient(
+              90deg,
+              #032b2766 0 1px,
+              transparent 1px 2.5%
+            )
+            left bottom/100% 36% no-repeat,
+          repeating-linear-gradient(
+            90deg,
+            #082d2780 0 1px,
+            transparent 1px 12.5%
+          );
+      }
+      #meter.accuracy {
+        background: linear-gradient(
+          90deg,
+          #b54d3b,
+          #e49648 23%,
+          #f6d374 40%,
+          #4ac890 46%,
+          #86efb5 50%,
+          #4ac890 54%,
+          #f6d374 60%,
+          #e49648 77%,
+          #b54d3b
+        );
+      }
+      #meter #needle {
+        z-index: 4;
+        border-radius: 1px;
+        box-shadow:
+          0 0 0 1px #0c271b99,
+          0 0 6px #06201a;
+      }
+      #target {
+        top: -7px;
+        border-top: 7px solid #ffdf89;
+        border-inline-width: 6px;
+        transform: translateX(-2px);
+        filter: drop-shadow(0 1px 1px #11312d);
+        z-index: 3;
+      }
+      #target:after {
+        content: "";
+        position: absolute;
+        width: 2px;
+        background: #ffdf89;
+        height: 14px;
+        left: -1px;
+        top: 0;
+      }
+      #scale,
+      #guide {
+        display: none;
+      }
+      #swing {
+        background: linear-gradient(160deg, #ffe599, #eac060);
+        color: #16382d;
+        box-shadow:
+          inset 0 1px #fff8,
+          0 2px 6px #0002;
+      }
+      #swing:hover {
+        filter: brightness(1.06);
+      }
+      #power {
+        font-variant-numeric: tabular-nums;
+      }
+      #toast {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 12%;
+        padding: 13px 32px;
+        text-align: center;
+        pointer-events: none;
+        background: linear-gradient(115deg, #03261fee, #12553df7);
+        border-block: 1px solid #ffe6a4;
+        color: #fff8e5;
+        font: 34px Georgia;
+        white-space: nowrap;
+        box-shadow: 0 12px 60px #001b193b;
+      }
+      #toast small {
+        display: block;
+        color: #ffdf88;
+        margin-bottom: 6px;
+      }
+      body.replaying #stage > #toast:not([hidden]) {
+        display: block !important;
+      }
+      body.flying #dock {
+        visibility: hidden;
+      }
+      body.flying #actions,
+      body.flying #holePick {
+        display: none;
+      }
+      body.flying #sound {
+        pointer-events: auto;
+      }
+      body.flying #hud,
+      body.flying #wind {
+        opacity: 0.86;
+      }
+      @media (min-width: 781px) and (min-height: 591px) {
+        #track {
+          display: flex;
+          gap: 4px;
+          position: absolute;
+          left: 50%;
+          transform: translateX(-50%);
+          align-items: center;
+        }
+        #track div {
+          display: grid;
+          place-items: center;
+          width: 42px;
+          height: 35px;
+          border-bottom: 2px solid #ffffff30;
+          color: #ffffffa6;
+          font: bold 13px Arial;
+        }
+        #track .current {
+          border-color: #ffdc84;
+          color: #ffdc84;
+          background: #ffe09812;
+        }
+        #track .played {
+          border-color: #96d5ae;
+          color: #bbefcf;
+        }
+        #dock {
+          width: min(810px, 90%);
+          grid-template-columns: repeat(3, 1fr) 1.05fr;
+          gap: 12px 15px;
+          padding: 15px 21px;
+          border-radius: 16px;
+          bottom: 2.4%;
+        }
+        #swingArea {
+          display: contents;
+        }
+        #swingArea > .row {
+          grid-column: 1/-1;
+          grid-row: 1;
+          position: relative;
+          font-size: 12px;
+        }
+        #phase {
+          color: #f0f4de;
+          font-size: 11px;
+        }
+        #guide {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          position: absolute;
+          left: 50%;
+          transform: translateX(-50%);
+          color: #d7e4dbaa;
+          font-weight: 600;
+        }
+        #guide em {
+          font-style: normal;
+          font-weight: 400;
+          opacity: 0.45;
+        }
+        #guide .active {
+          color: #ffe393;
+        }
+        #power {
+          font-size: 12px;
+        }
+        #meter {
+          grid-column: 1/-1;
+          grid-row: 2;
+          height: 16px;
+          margin: 0 2px 16px;
+        }
+        #scale {
+          display: flex;
+          justify-content: space-between;
+          position: absolute;
+          top: 23px;
+          width: 100%;
+          font: 600 10px Arial;
+          letter-spacing: 0.65px;
+          color: #dceae0bf;
+        }
+        #scale span:nth-child(3) {
+          color: #fff;
+        }
+        #meter #needle {
+          height: 24px;
+        }
+        #swing {
+          grid-column: 4;
+          grid-row: 3;
+          min-height: 54px;
+          font-size: 16px;
+        }
+        .control {
+          grid-row: 3;
+          padding: 0 9px 0 0;
+          min-width: 0;
+        }
+        .control button {
+          border-radius: 50%;
+          background: #ffffff0c;
+          width: 32px;
+          height: 32px;
+          min-height: 32px;
+          color: #e7efe4;
+          line-height: 26px;
+        }
+        .control button:hover {
+          background: #ffffff24;
+        }
+        .control b {
+          font: 23px Georgia;
+          margin: 1px 0;
+        }
+        .control small {
+          font-size: 9px;
+          color: #c3d5c9;
+          letter-spacing: 1.6px;
+        }
+        .control span {
+          font-size: 11px;
+        }
+      }
+      @media (max-width: 980px) {
+        #track {
+          display: none;
+        }
+      }
+      @media (min-width: 781px) and (min-height: 591px) and (max-height: 720px) {
+        #dock {
+          gap: 8px;
+          padding: 11px 17px;
+          bottom: 9px;
+        }
+        .control b {
+          font-size: 19px;
+        }
+        #swing {
+          min-height: 48px;
+        }
+      }
+      @media (max-width: 780px) and (min-height: 591px) {
+        #dock {
+          grid-template-columns: repeat(3, 1fr);
+          gap: 7px 0;
+          padding: 10px 11px;
+        }
+        #swingArea {
+          display: contents;
+        }
+        #swingArea > .row {
+          grid-column: 1/-1;
+          grid-row: 1;
+        }
+        #meter {
+          grid-column: 1/-1;
+          grid-row: 2;
+          margin: 1px 2px 5px;
+        }
+        .control {
+          grid-row: 3;
+        }
+        #swing {
+          grid-column: 1/-1;
+          grid-row: 4;
+          min-height: 44px;
+        }
+      }
+      @media (max-height: 590px) {
+        #toast {
+          font-size: 22px;
+        }
+        #hud,
+        #wind {
+          pointer-events: none;
+        }
+      }
+      dialog {
+        width: min(550px, 95%);
+        background: #faf8ef;
+        color: #17372d;
+        padding: 0;
+        border: 1px solid #e6dbbb;
+        box-shadow: 0 36px 96px #041d1970;
+        border-radius: 16px;
+      }
+      dialog > .row {
+        background: linear-gradient(105deg, #073b2b, #14513d);
+        color: #fff;
+        padding: 15px 5%;
+        border-bottom: 3px solid #d7b567;
+      }
+      dialog h2 {
+        color: #fff4ce;
+      }
+      dialog #body {
+        padding: 15px 5% 22px;
+      }
+      dialog p {
+        color: #496459;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+      dialog p:first-child {
+        margin-top: 2px;
+      }
+      dialog .primary {
+        background: #0a4936;
+        color: white;
+        border: 1px solid #123f31;
+      }
+      dialog .primary:hover {
+        background: #156448;
+      }
+      dialog .primary ~ .primary {
+        background: transparent;
+        color: #174733;
+        border-color: #94aa94;
+      }
+      dialog table {
+        margin: 10px 0;
+        border-spacing: 0;
+        font-variant-numeric: tabular-nums;
+      }
+      dialog th,
+      dialog td {
+        padding: 10px 6px;
+        border-bottom: 1px solid #dce0cf;
+      }
+      dialog th {
+        background: #e7ebdb;
+        color: #51665b;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-size: 10px;
+      }
+      dialog td {
+        font-size: 14px;
+      }
+      dialog td:first-child {
+        font-weight: 600;
+      }
+      dialog a,
+      #moments h3,
+      #moments .highlight b {
+        color: #126249;
+      }
+      #moments .highlight {
+        border-bottom-color: #dde1d0;
+      }
+      #moments .highlight:hover,
+      dialog tr.current {
+        background: #f9edc7;
+      }
+      #moments h3 {
+        font-size: 20px;
+      }
+      dialog td .under,
+      dialog td .over,
+      dialog td .even {
+        display: inline-grid;
+        place-items: center;
+        width: 26px;
+        height: 26px;
+        font-weight: 600;
+      }
+      .under {
+        border: 1.5px solid #b23f2c;
+        color: #ab3826;
+        border-radius: 50%;
+      }
+      .over {
+        border: 1.5px solid #50658d;
+        color: #354975;
+      }
+      .summary {
+        display: flex;
+        gap: 8px;
+        justify-content: space-between;
+        margin-bottom: 14px;
+      }
+      .summary > div {
+        background: #efeddf;
+        border-radius: 7px;
+        padding: 10px;
+        flex: 1;
+      }
+      .summary small {
+        display: block;
+        color: #58695c;
+        letter-spacing: 1px;
+        font-size: 9px;
+      }
+      .summary b {
+        font: 24px Georgia;
+        display: block;
+        margin-top: 3px;
+        white-space: nowrap;
+      }
+      dialog .holeName {
+        display: block;
+        font: 12px Georgia;
+        color: #526755;
+        margin-top: 3px;
+      }
+      dialog tr.lead {
+        background: #fff0bf;
+      }
+      @media (max-width: 410px) {
+        .summary b {
+          font-size: 18px;
+        }
+        dialog th {
+          letter-spacing: 0;
+          font-size: 9px;
+        }
+        .summary > div {
+          padding: 8px;
+        }
+        .summary small {
+          letter-spacing: 0.35px;
+        }
+        dialog td {
+          padding: 7px 3px;
+        }
+        dialog .holeName {
+          max-width: 80px;
+        }
+      }
+      .yardBook {
+        padding-top: 10px;
+      }
+      .yardBook table {
+        width: 100%;
+        text-align: center;
+      }
+      .yardBook p {
+        font-size: 13px;
+      }
+      .daySelect {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 5px;
+        margin-top: 9px;
+      }
+      .daySelect button {
+        min-height: 42px;
+        padding: 6px 2px;
+      }
+      .daySelect [aria-pressed="true"] {
+        background: #14533d;
+        color: #fff;
+      }
+      #angles {
+        display: none;
+      }
+      body.scouting #angles:not([hidden]) {
+        display: flex;
+        position: absolute;
+        bottom: max(14px, env(safe-area-inset-bottom));
+        left: 50%;
+        transform: translateX(-50%);
+        border-radius: 14px;
+        background: #042c23ee;
+        border: 1px solid #fff5;
+        padding: 5px;
+        gap: 4px;
+        white-space: nowrap;
+      }
+      #angles button {
+        background: none;
+        min-height: 40px;
+        color: white;
+        padding: 5px 13px;
+        font-size: 14px;
+      }
+      #angles button[aria-pressed="true"] {
+        background: #f8d77d;
+        color: #082c24;
+      }
+      #angles button[hidden] {
+        display: none;
+      }
+      #lens {
+        display: none;
+      }
+      body.aerial #lens {
+        display: flex;
+        position: absolute;
+        align-items: center;
+        gap: 5px;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: max(12px, env(safe-area-inset-bottom));
+        background: #062b21ed;
+        border-radius: 14px;
+        padding: 6px 10px;
+        border: 1px solid #fff4;
+        white-space: nowrap;
+      }
+      #lens button {
+        background: #ffffff13;
+      }
+      #lens small {
+        padding: 0 10px;
+        color: #f4dc99;
+      }
+      body.aerial #wind,
+      body.aerial #holePick,
+      body.scouting #holePick,
+      body.scouting #wind,
+      body.scouting #pin,
+      body.aerial #sound,
+      body.scouting #sound {
+        display: none;
+      }
+      body.aerial #actions,
+      body.scouting #actions {
+        top: 14px;
+      }
+      @media (max-width: 780px) {
+        #lens small,
+        body.aerial #details,
+        body.scouting #details,
+        body.aerial #mode,
+        body.scouting #mode {
+          display: none;
+        }
+        body.aerial #scout,
+        body.scouting #view {
+          display: none;
+        }
+        body.aerial #hud,
+        body.scouting #hud {
+          max-width: 64%;
+        }
+      }
+      #spin {
+        position: absolute;
+        bottom: max(8%, env(safe-area-inset-bottom));
+        left: 50%;
+        transform: translateX(-50%);
+        pointer-events: none;
+        overflow: hidden;
+        white-space: nowrap;
+        padding: 10px 19px;
+        border: 1px solid #fadd8c88;
+        background: #062f27ee;
+        border-radius: 16px;
+        color: white;
+        font: bold 13px system-ui;
+        box-shadow: 0 5px 18px #001c1536;
+      }
+      #spinDir {
+        display: inline-block;
+        color: #ffe299;
+        font: bold 24px/1 system-ui;
+        vertical-align: middle;
+        margin-right: 10px;
+      }
+      #spinBar {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        height: 3px;
+        background: #ffda79;
+      }
+      #stage:has(#bank:not(:empty)) #holePick {
+        margin-top: 16px;
+      }
+      #bank:not(:empty) {
+        color: #ffe399;
+        font: bold 11px system-ui;
+        margin-top: 3px;
+      }
+      body.flying #bank,
+      body.scouting #bank,
+      body.aerial #bank {
+        display: none;
+      }
+      body.flying #hud,
+      body.flying #wind {
+        pointer-events: none;
+      }
+      #terrainRead {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+      #readout {
+        display: none;
+        position: absolute;
+        left: 50%;
+        bottom: calc(max(12px, env(safe-area-inset-bottom)) + 64px);
+        transform: translateX(-50%);
+        width: min(350px, 94%);
+        padding: 10px 16px 8px;
+        color: #f6f8ef;
+        background: #04281ff5;
+        border: 1px solid #fff4;
+        box-shadow: 0 6px 19px #00150940;
+        border-radius: 14px;
+        pointer-events: none;
+      }
+      .reading #readout {
+        display: block;
+      }
+      .readLine {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font: bold 13px system-ui;
+      }
+      #point {
+        margin-left: auto;
+        font: 500 13px system-ui;
+      }
+      #grade {
+        font: bold 19px Georgia;
+        color: #ffe396;
+        font-variant-numeric: tabular-nums;
+      }
+      #fall {
+        font: 600 11px/1 system-ui;
+        white-space: nowrap;
+        color: #ffdf85;
+      }
+      #ramp {
+        background: linear-gradient(
+          to right,
+          #1364c7,
+          #0daab4,
+          #25a053,
+          #d7a820,
+          #e9602c,
+          #d7314d,
+          #b72076
+        );
+        height: 8px;
+        border-radius: 5px;
+        margin: 9px 0 4px;
+      }
+      .scaleLabels {
+        position: relative;
+        justify-content: space-between;
+        font: 600 11px system-ui;
+        color: #f2f4eb;
+      }
+      .scaleLabels span:nth-child(2),
+      .scaleLabels span:nth-child(3) {
+        position: absolute;
+        left: 33.33%;
+        transform: translateX(-50%);
+      }
+      .scaleLabels span:nth-child(3) {
+        left: 66.67%;
+      }
+      .reading #hud small,
+      .reading #scout,
+      .reading #notice,
+      .reading #pin {
+        display: none;
+      }
+      body.reading #details {
+        display: none;
+      }
+      body.reading #hud .stack:after {
+        content: "Balls roll downhill";
+        color: #ffe39a;
+        font: 600 11px system-ui;
+        display: block;
+        margin-top: 2px;
+      }
+      #readout .scaleLabels span:first-child::after {
+        content: "  Gentle";
+        color: #bde3f5;
+      }
+      #readout .scaleLabels span:last-child::before {
+        content: "Steep  ";
+        color: #ffd2ea;
+      }
+      @media (max-height: 530px) and (min-width: 550px) {
+        #readout .scaleLabels span:first-child::after,
+        #readout .scaleLabels span:last-child::before {
+          content: none;
+        }
+      }
+      .reading #grid {
+        background: #ffdc84;
+        color: #082d25;
+      }
+      .reading #lens button {
+        min-height: 40px;
+      }
+      .reading #hud {
+        top: 12px;
+        padding: 10px 13px;
+        gap: 10px;
+        pointer-events: none;
+      }
+      .reading #hud h2 {
+        font-size: clamp(16px, 2.6vw, 24px);
+      }
+      .reading #holeNum {
+        font-size: 30px;
+      }
+      .reading #actions {
+        top: 12px;
+      }
+      .reading #view {
+        min-height: 44px;
+      }
+      @media (max-width: 480px) {
+        .reading #hud {
+          max-width: 69%;
+          padding: 8px 10px;
+        }
+        .reading #holeNum {
+          font-size: 24px;
+        }
+        .reading #details,
+        #point {
+          font-size: 12px;
+        }
+        .reading #hud h2 {
+          font-size: 15px;
+        }
+        #readout {
+          padding: 8px 12px 6px;
+        }
+      }
+      @media (max-height: 530px) and (min-width: 550px) {
+        .reading #hud {
+          max-width: 24%;
+          left: 8px;
+        }
+        .reading #holeNum {
+          display: none;
+        }
+        #readout {
+          width: 24%;
+          left: 8px;
+          transform: none;
+          bottom: 12px;
+          padding: 8px;
+        }
+        #point {
+          font-size: 10px;
+        }
+        .reading #lens {
+          left: auto;
+          right: 8px;
+          transform: none;
+          flex-direction: column;
+          padding: 5px;
+        }
+        .reading #lens small {
+          display: none;
+        }
+        .reading #lens button {
+          font-size: 12px;
+        }
+        .reading #lens button:not(#grid) {
+          width: 100%;
+        }
+      }
+      #lens #aimHere {background:#ffdf8d;color:#062f26}
+      #lens:has(#aimHere:not([hidden])) #grid{background:#ffffff16;color:white}
+      #lens:has(#aimHere:not([hidden])) small{display:none}
+      @media(max-width:420px){#lens:has(#aimHere:not([hidden])) button{padding:0 9px;font-size:13px}}
+    
+#terrainRead{touch-action:none}
+#modes{display:flex;gap:4px;margin-top:8px;pointer-events:auto}
+#modes button{flex:1;background:#ffffff12;color:#fcfff8;white-space:nowrap;padding:0 6px;font-size:13px;min-height:37px}
+#modes button[aria-pressed=true]{color:#0b392d;background:#ffdf8d}
+#readout:not(.heat) :is(#ramp,.scaleLabels){display:none}
+#readout{background:linear-gradient(110deg,#082d22f7,#062c25f0);padding:10px}
+#readout .readLine:first-child{padding:0 3px}
+#grade,#point{white-space:nowrap}
+@media(max-width:370px){#point{font-size:10.5px}.readLine{gap:5px}}
+@media(max-height:530px) and (min-width:550px){#modes{flex-wrap:wrap}#modes button{font-size:11px;padding:0 3px;min-height:32px}#readout .readLine:first-child{flex-wrap:wrap}#point{margin-left:0}}
+</style>
+  </head>
+  <body>
+    <header>
+      <svg width="37" height="46" viewBox="0 0 40 48" fill="none">
+        <ellipse
+          cx="19"
+          cy="39"
+          rx="17"
+          ry="5"
+          stroke="#ffe191"
+          stroke-width="1.6"
+        />
+        <path
+          d="M14 39V3L37 10 14 18"
+          fill="#ffe191"
+          stroke="#ffe191"
+          stroke-width="2"
+        />
+        <circle cx="23" cy="36" r="3" fill="white" />
+      </svg>
+      <div class="stack">
+        <small>Mendoza Masters Pool</small>
+        <h1>Par 3 Challenge</h1>
+      </div>
+      <div id="track"></div>
+      <nav>
+        <button id="card">Card</button
+        ><button id="leaders">
+          <span class="desktop">Leaderboard</span
+          ><span class="mobile">Ranks</span></button
+        ><button class="outline" id="help">?</button>
+      </nav>
+      <div id="score">E</div>
+    </header>
+    <main id="stage">
+      <canvas id="scene"></canvas>
+      <div id="shade"></div>
+      <canvas
+        id="terrainRead"
+        hidden
+        aria-label="Green slopes. Balls roll downhill. Tap the green to inspect."
+      ></canvas>
+      <div id="readout" aria-live="polite">
+        <div class="readLine">
+          <strong id="grade"></strong><b id="fall"></b><span id="point"></span>
+        </div>
+        <div id="modes"><button id="grass" aria-pressed="true">Turf</button><button id="heat" aria-pressed="false">Heat map</button><button id="closePin">Pin</button></div>
+        <div id="ramp"></div>
+        <div class="readLine scaleLabels">
+          <span>0%</span><span>2%</span><span>4%</span><span>6%+</span>
+        </div>
+      </div>
+      <div id="hud">
+        <div id="holeNum"></div>
+        <div class="stack">
+          <small id="mode"></small>
+          <h2 id="name"></h2>
+          <div id="details"></div>
+          <div id="bank"></div>
+        </div>
+      </div>
+      <div id="wind">
+        <div id="windArrow">↑</div>
+        <div class="stack"><b id="speed"></b><small id="weather"></small></div>
+      </div>
+      <select id="holePick" aria-label="Practice hole"></select>
+      <div id="actions">
+        <button id="view">Green view</button><button id="scout">Flyover</button
+        ><button id="sound" aria-label="Toggle audio">Sound off</button>
+      </div>
+      <div id="angles" role="group" aria-label="Course cameras" hidden>
+        <button data-angle="fly">Flyover</button
+        ><button data-angle="tee">Tee view</button
+        ><button data-angle="water">Creek view</button>
+      </div>
+      <div id="lens">
+        <button id="wider" aria-label="Zoom out">−</button
+        ><button id="grid">Read slopes</button
+        ><button id="closer" aria-label="Zoom in">+</button
+        ><button id="aimHere" hidden>Aim here</button><small id="lensTip">Drag to orbit</small>
+      </div>
+      <div id="pin"></div>
+      <div id="notice" role="status" class="glass" hidden></div>
+      <div class="glass" id="dock">
+        <div class="control">
+          <button id="long" aria-label="Longer club">‹</button>
+          <div>
+            <small>Club</small><b id="club"></b><span id="range"></span>
+          </div>
+          <button id="short" aria-label="Shorter club">›</button>
+        </div>
+        <div class="control">
+          <button id="left" aria-label="Aim left">‹</button>
+          <div><small>Aim</small><b id="angle"></b><span id="lift"></span></div>
+          <button id="right" aria-label="Aim right">›</button>
+        </div>
+        <div class="control">
+          <button id="draw" aria-label="More draw">‹</button>
+          <div>
+            <small id="shapeLabel">Shape</small><b id="shape"></b
+            ><span id="curve"></span>
+          </div>
+          <button id="fade" aria-label="More fade">›</button>
+        </div>
+        <div id="swingArea">
+          <div class="row">
+            <small id="phase">Power</small
+            ><span id="guide"
+              ><span>1 · Start</span><em>›</em><span>2 · Power</span><em>›</em
+              ><span>3 · Strike</span></span
+            ><small class="gold" id="power"></small>
+          </div>
+          <div id="meter">
+            <i id="mask"></i>
+            <div id="scale"></div>
+            <i id="locked"></i><i id="target"></i><i id="needle"></i>
+          </div>
+          <button id="swing">Start swing</button>
+        </div>
+      </div>
+      <div id="spin" hidden>
+        <b id="spinDir"></b><span id="spinRead"></span><i id="spinBar"></i>
+      </div>
+      <div id="toast" hidden></div>
+      <div id="pulse"></div>
+      <div id="replayBar" class="glass" hidden>
+        <span id="replayName"></span
+        ><button class="outline" id="endReplay">Exit replay</button>
+      </div>
+    </main>
+    <dialog id="modal">
+      <div class="row">
+        <h2 id="title"></h2>
+        <button id="close" aria-label="Close">✕</button>
+      </div>
+      <section id="body"></section>
+    </dialog>
+    <script src="three.min.js"></script>
+    <script src="terrain.js"></script>
+    <script src="engine.js"></script>
+    <script src="moments.js"></script>
+    <script src="atmosphere.js"></script>
+    <script src="landscape.js"></script>
+    <script src="recovery.js"></script>
+    <script src="slopes.js"></script>
+    <script src="map.js"></script>
+    <script src="view.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>

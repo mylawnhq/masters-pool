@@ -4,6 +4,7 @@ const TABS = [
   { href: '/2027', label: 'Home' },
   { href: '/2027/leaderboard', label: 'Leaderboard' },
   { href: '/2027/enter', label: 'My entry' },
+  { href: '/2027/par3', label: 'Par 3' },
 ];
 
 /** Floating frosted tab bar, phones only (the masthead carries the links on wider screens). */

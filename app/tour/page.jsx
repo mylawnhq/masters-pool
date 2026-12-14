@@ -55,6 +55,7 @@ export default function Tour() {
           <a href="#office">Your office</a>
           <a href="#board">Leaderboard</a>
           <a href="#invite">Invitations</a>
+          <a href="#par3">Par 3</a>
           <a href="#next">Coming next</a>
           <a href="#you">What we need</a>
         </nav>
@@ -141,20 +142,33 @@ export default function Tour() {
           </div>
         </section>
 
-        <section className="pt-sec" id="next">
+        <section className="pt-sec" id="par3">
           <div className="pt-num">Seven</div>
+          <h2>The Par 3 Challenge</h2>
+          <p>New this year: a golf game inside the pool. Patrons play four par 3s, choosing a club, an aim and a shot shape, then timing the swing. During Masters week each round uses that day&rsquo;s pins and weather, and the lowest four-round total wins a side pot of $1 from every entry.</p>
+          <p className="pg-muted" style={{ fontSize: 14 }}>Practice rounds are open now. Scores that count toward the pot start once patron sign-in is built.</p>
+          <div className="pt-phones">
+            <Phone src="par3" label="On the tee" />
+            <Phone src="par3-shot" label="The approach" />
+          </div>
+          <Wide src="par3-desktop" w="1280" h="800" label="On a computer" />
+          <div className="pt-try"><a className="pg-btn" href="/2027/par3">Play a practice round</a></div>
+        </section>
+
+        <section className="pt-sec" id="next">
+          <div className="pt-num">Eight</div>
           <h2>Coming next</h2>
           <p>Planned, not built yet.</p>
           <ul className="pt-list plain">
             <li><b>Patron accounts.</b> Sign in with a code sent to your email, no password. Each patron keeps their Venmo, years played and past finishes from one year to the next.</li>
-            <li><b>The Par 3 Challenge.</b> A golf game inside the pool, played on that day&rsquo;s pins and weather across the four rounds. Lowest total wins a side pot of $1 from every entry.</li>
+            <li><b>Par 3 scores that count.</b> Ranked rounds, a Par 3 leaderboard and the $1-per-entry side pot. These need patron accounts first.</li>
             <li><b>A new daily recap.</b> A front page for each round that you can send to the group, with the shot of the day from the Par 3 Challenge.</li>
             <li><b>Payment confirmations.</b> An email to the patron the moment you mark them paid.</li>
           </ul>
         </section>
 
         <section className="pt-sec" id="you">
-          <div className="pt-num">Eight</div>
+          <div className="pt-num">Nine</div>
           <h2>What we need from you</h2>
           <div className="pg-ink pt-ask">
             <ol className="pt-list" style={{ marginTop: 0 }}>
