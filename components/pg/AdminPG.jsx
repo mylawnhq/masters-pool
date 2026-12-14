@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { POOL } from '@/data/pool2027';
 import { fmtMoney } from '@/lib/pool2027-shared';
 import InvitePanel from './InvitePanel';
+import SignInHelp from './SignInHelp';
 
 const api = async (url, opts) => {
   const res = await fetch(url, opts && { ...opts, headers: { 'Content-Type': 'application/json' }, body: opts.body && JSON.stringify(opts.body) });
@@ -203,6 +204,7 @@ export default function AdminPG({ sampleCsv }) {
         </div>
       </section>
 
+      <SignInHelp api={api} />
       <InvitePanel />
     </div>
   );

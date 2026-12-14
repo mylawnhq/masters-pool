@@ -6,6 +6,7 @@ const LINKS = [
   { href: '/2027/leaderboard', label: 'Leaderboard' },
   { href: '/2027/enter', label: 'My entry' },
   { href: '/2027/par3', label: 'Par 3' },
+  { href: '/2027/me', label: 'My page' },
 ];
 
 /** Newspaper masthead. `current` is the active href; `left`/`right` fill the dateline. */
@@ -20,6 +21,8 @@ export default function Masthead({ current, left, right }) {
             <Link key={l.href} href={l.href} className="pg-k" aria-current={l.href === current ? 'page' : undefined}>{l.label}</Link>
           ))}
         </nav>
+        {/* Phones have no room for the full nav here (the tab bar carries it), so the account link stands alone. */}
+        <Link href="/2027/me" className="pg-k pg-acct" aria-current={current === '/2027/me' ? 'page' : undefined}>My page</Link>
       </div>
       {POOL.heroImage ? (
         <div className="pg-hero pg-fade">

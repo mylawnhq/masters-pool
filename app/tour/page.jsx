@@ -160,7 +160,7 @@ export default function Tour() {
           <h2>Coming next</h2>
           <p>Planned, not built yet.</p>
           <ul className="pt-list plain">
-            <li><b>Patron accounts.</b> Sign in with a code sent to your email, no password. Each patron keeps their Venmo, years played and past finishes from one year to the next.</li>
+            <li><b>Sign-in emails.</b> Patron accounts are built: sign in with a 6-digit code, no password, and each patron keeps their Venmo, years played and past finishes from year to year. Emailed codes switch on once the web address is set. Until then you can make a code for anyone from your office.</li>
             <li><b>Par 3 scores that count.</b> Ranked rounds, a Par 3 leaderboard and the $1-per-entry side pot. These need patron accounts first.</li>
             <li><b>A new daily recap.</b> A front page for each round that you can send to the group, with the shot of the day from the Par 3 Challenge.</li>
             <li><b>Payment confirmations.</b> An email to the patron the moment you mark them paid.</li>

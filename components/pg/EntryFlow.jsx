@@ -22,24 +22,22 @@ export default function EntryFlow() {
   const [loaded, setLoaded] = useState(false);
   const [back, setBack] = useState(null); // returning patron: { name, history }
   const [paid, setPaid] = useState(false);
-  const lookedUp = useRef('');
+  const [signedIn, setSignedIn] = useState(null); // null until we know
 
-  // Returning patrons: greet them, pre-fill name and Venmo, and show this year's entry if they have one.
-  const lookup = async (address) => {
-    const email = String(address || '').trim().toLowerCase();
-    if (!/^\S+@\S+\.\S+$/.test(email) || lookedUp.current === email) return;
-    lookedUp.current = email;
+  // Signed-in patrons: greet them, pre-fill their details, and show this year's entry if they have one.
+  // Nothing is looked up from a typed email any more; only a signed-in patron sees their own record.
+  const loadMe = async () => {
     try {
-      const res = await fetch('/api/2027/patron', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email }) });
-      const out = await res.json();
-      if (!out.known) { setBack(null); return; }
-      setBack({ name: out.name, history: out.history || [] });
-      setWho((w) => ({ ...w, name: w.name || out.name, venmo: w.venmo || out.venmo }));
+      const out = await (await fetch('/api/2027/patron/me')).json();
+      if (!out.signedIn) { setSignedIn(false); return; }
+      setSignedIn(true);
+      setBack({ name: out.patron.name || '', history: out.history || [] });
+      setWho((w) => ({ name: w.name || out.patron.name, email: out.patron.email, phone: w.phone || out.patron.phone, venmo: w.venmo || out.patron.venmo.replace(/^@/, '') }));
       if (out.entry) {
         setPicks({ ...emptyPicks(), ...out.entry.picks }); setAmateur(out.entry.amateur || ''); if (Number.isInteger(out.entry.score)) setScore(out.entry.score);
         setCode(out.entry.code || ''); setPaid(out.entry.status === 'paid'); setStatus('submitted'); setStep('entry');
       }
-    } catch {}
+    } catch { setSignedIn(false); }
   };
 
   // Restore an unfinished (or submitted) entry on this device.
@@ -55,7 +53,7 @@ export default function EntryFlow() {
     } catch {}
     setLoaded(true);
   }, []);
-  useEffect(() => { if (loaded) lookup(who.email); }, [loaded]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (loaded) loadMe(); }, [loaded]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!loaded) return;
     try { localStorage.setItem(DRAFT_KEY, JSON.stringify({ picks, amateur, score, who, code, status: status === 'submitted' ? 'submitted' : 'draft' })); } catch {}
@@ -120,10 +118,15 @@ export default function EntryFlow() {
     <form className="pg-enter" onSubmit={submit} noValidate>
       {back && (
         <p className="pg-back" style={{ gridColumn: '1 / -1', margin: 0 }}>
-          <b>Welcome back, {back.name.split(' ')[0]}.</b>
+          <b>{back.name ? `Welcome back, ${back.name.split(' ')[0]}.` : 'You are signed in.'}</b>
           {back.history.length > 0
             ? back.history.map((h) => `${h.year}: finished ${h.finish}${h.entries ? ` of ${h.entries}` : ''}`).join(' · ')
-            : 'Your name and Venmo username are filled in from last time.'}
+            : 'Your details are filled in from your patron page.'}
+        </p>
+      )}
+      {signedIn === false && status === 'draft' && (
+        <p className="pg-back" style={{ gridColumn: '1 / -1', margin: 0 }}>
+          <b>Entered before?</b> <a href="/2027/signin?next=/2027/enter" className="pg-green" style={{ textDecoration: 'underline' }}>Sign in</a> to bring back your name and Venmo.
         </p>
       )}
       <div className={'pg-step' + (step === 'picks' ? ' on' : '')}>
@@ -210,7 +213,7 @@ export default function EntryFlow() {
             <>
               <h3 className="pg-serif">Your picks aren't valid <em className="pg-red">until paid.</em></h3>
               {field('pg-name', 'Full name', 'name', { autoComplete: 'name' })}
-              {field('pg-mail', 'Email', 'email', { type: 'email', autoComplete: 'email', onBlur: (e) => lookup(e.target.value) })}
+              {field('pg-mail', 'Email', 'email', { type: 'email', autoComplete: 'email', readOnly: !!signedIn })}
               {field('pg-venmo', 'Your Venmo username', 'venmo', { placeholder: '@your-venmo', autoCapitalize: 'none', spellCheck: false })}
               {field('pg-phone', 'Mobile number (optional)', 'phone', { type: 'tel', autoComplete: 'tel' })}
               <button type="submit" className="pg-btn" disabled={!!todo || status === 'saving'} style={{ width: '100%' }}>

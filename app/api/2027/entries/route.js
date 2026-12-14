@@ -2,6 +2,7 @@ import crypto from 'crypto';
 import { NextResponse } from 'next/server';
 import { POOL } from '@/data/pool2027';
 import { adminDb } from '@/lib/server/admin';
+import { currentPatron, ensurePatron } from '@/lib/server/patron';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -38,11 +39,17 @@ export async function POST(request) {
   if (Date.now() > new Date(POOL.deadline).getTime()) return bad('Entries are closed.', 403);
   if (!process.env.SUPABASE_SERVICE_ROLE_KEY) return bad('Entries are not set up yet. Tell the Chairman.', 503);
 
+  // Tie the entry to a patron record. A signed-in patron's entry always goes under their own account email.
+  const session = currentPatron();
+  const owner = session?.email || email;
+  let patronId = null;
+  try { patronId = (await ensurePatron(owner, { name, venmo: '@' + venmo, phone }, false)).id; } catch { /* accounts not set up yet: the entry still saves */ }
+
   const db = adminDb();
   for (let attempt = 0; attempt < 4; attempt++) {
     const code = newCode();
     const { error } = await db.from('entries').insert({
-      ...row, name, email, phone: phone || null, venmo: '@' + venmo, low_amateur: body.amateur, winning_score: String(score),
+      ...row, name, email: owner, phone: phone || null, ...(patronId ? { patron_id: patronId } : {}), venmo: '@' + venmo, low_amateur: body.amateur, winning_score: String(score),
       status: 'pending_payment', submitted_at: new Date().toISOString(), year: POOL.year, payment_code: code,
     });
     if (!error) return NextResponse.json({ code, saved: true });
