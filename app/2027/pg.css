@@ -372,6 +372,14 @@
   .pk-wrap .pg-title h1 { font-size: 34px; }
   .pk { margin-top: 14px; }
 }
+/* Long groups: the question stays pinned while the names scroll, and the tray fades the names beneath it. */
+@media (max-width: 939px) {
+  .pk-q { position: sticky; top: 0; z-index: 6; margin: 0 -20px; padding: 10px 20px 12px; background: linear-gradient(180deg, #f8f4ea 82%, rgba(248, 244, 234, 0)); }
+  .pk-q h2 { font-size: clamp(28px, 7.4vw, 40px); }
+  .pk-tiles { margin-top: 8px; }
+  .pk-tray::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 34px; pointer-events: none; background: linear-gradient(180deg, rgba(240, 234, 217, 0), rgba(240, 234, 217, .95)); }
+}
+.pk-q .pg-k b { font-weight: 600; }
 .pk-upnow { padding: 14px 0 2px; text-align: center; color: var(--green); }
 /* Phones: stage on top, card in a bottom tray */
 .pk-side { display: none; }

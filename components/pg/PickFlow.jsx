@@ -178,7 +178,7 @@ export default function PickFlow() {
     body = (
       <>
         <div className="pk-q">
-          <div className="pg-k">{g.name} &middot; {have.length} of {g.pick} chosen</div>
+          <div className="pg-k">{g.name} &middot; {g.golfers.length} golfers &middot; <b className={have.length === g.pick ? 'pg-green' : ''}>{have.length} of {g.pick} chosen</b></div>
           <h2 className="pg-serif">Pick {WORD[g.pick]} from {g.name}</h2>
         </div>
         {tiles(g.golfers, (n) => have.includes(n), (n) => toggle(g, n), have.length === g.pick)}
