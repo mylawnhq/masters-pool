@@ -273,3 +273,13 @@
 .pg-me-rows li:nth-child(even) { background: rgba(120, 100, 50, .05); }
 .pg-me-rows li span:last-child { text-align: right; }
 .pg-me-form { display: grid; gap: 14px; max-width: 420px; margin-top: 14px; }
+
+/* The one thing a patron without an entry should do next: centred, with a slow pulse to catch the eye. */
+.pg-me-cta { text-align: center; padding: 6px 0 10px; }
+.pg-me-cta .pg-btn { min-width: 240px; }
+.pg-pulse { position: relative; animation: pg-pulse 2.2s ease-in-out infinite; }
+.pg-pulse::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 0 rgba(11, 91, 62, .45); animation: pg-ring 2.2s ease-out infinite; pointer-events: none; }
+@keyframes pg-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.045); } }
+@keyframes pg-ring { 0% { box-shadow: 0 0 0 0 rgba(11, 91, 62, .45); } 70%, 100% { box-shadow: 0 0 0 16px rgba(11, 91, 62, 0); } }
+.pg-pulse:hover, .pg-pulse:focus-visible { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .pg-pulse, .pg-pulse::after { animation: none; } }

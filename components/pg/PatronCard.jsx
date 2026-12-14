@@ -59,10 +59,10 @@ export default function PatronCard() {
       <section className="pg-me-sec">
         <h3 className="pg-me-h">{POOL.year} entry</h3>
         {!entry && (
-          <>
+          <div className="pg-me-cta">
             <p className="pg-muted" style={{ margin: '8px 0 0' }}>{first ? `${first}, you have` : 'You have'} not made your picks yet. They are due {POOL.deadlineLabel}.</p>
-            <Link href="/2027/enter" className="pg-btn" style={{ marginTop: 16 }}>Make my picks</Link>
-          </>
+            <Link href="/2027/enter" className="pg-btn pg-pulse" style={{ marginTop: 18 }}>Make my picks</Link>
+          </div>
         )}
         {entry && (
           <>
